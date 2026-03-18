@@ -73,7 +73,7 @@ export function HeroSection() {
             </div>
 
             <div className="flex flex-wrap gap-x-7 gap-y-3 text-sm text-muted-foreground">
-              <span className="inline-flex items-center gap-2"><BriefcaseBusiness className="h-4 w-4 text-primary" /> 2 stages</span>
+              <span className="inline-flex items-center gap-2"><BriefcaseBusiness className="h-4 w-4 text-primary" /> 3 stages</span>
               <span className="inline-flex items-center gap-2"><Github className="h-4 w-4 text-primary" /> 12 dépôts publics</span>
               <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" /> Calais, France</span>
             </div>

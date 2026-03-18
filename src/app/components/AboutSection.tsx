@@ -8,14 +8,15 @@ const skills = [
   { name: 'Computer Vision', icon: Eye, description: 'Détection d’objets, annotation de données et traitement d’images.' },
   { name: 'Business Intelligence', icon: LineChart, description: 'KPIs, reporting automatisé et dashboards décisionnels.' },
   { name: 'Data Engineering', icon: Database, description: 'ETL, structuration de données et APIs orientées production.' },
-  { name: 'NLP & LLM', icon: MessageSquare, description: 'RAG, interrogation de bases SQL en langage naturel et synthèse.' },
+  { name: 'NLP & LLM', icon: MessageSquare, description: 'RAG, orchestration LangGraph, interrogation SQL en langage naturel et synthèse.' },
   { name: 'Déploiement', icon: Server, description: 'Flask, Django, Spring Boot, Flutter et intégration applicative.' },
 ];
 
 const techGroups = [
   { category: 'Programmation', items: ['Python', 'SQL', 'Java', 'C', 'R'] },
-  { category: 'IA & Data', items: ['YOLOv8', 'PyTorch', 'XGBoost', 'LSTM', 'Pandas', 'NumPy'] },
-  { category: 'Frameworks & Outils', items: ['Flask', 'Django', 'Spring Boot', 'React', 'Flutter', 'Power BI', 'Git'] },
+  { category: 'IA & Data', items: ['YOLOv8', 'PyTorch', 'XGBoost', 'LSTM', 'Pandas', 'NumPy', 'LangGraph', 'SQLGlot'] },
+  { category: 'Applications & Production', items: ['FastAPI', 'React 19', 'Flask', 'Django', 'Spring Boot', 'Flutter', 'ECharts', 'SSE', 'Redis Streams', 'Docker', 'Power BI', 'Git'] },
+  { category: 'Data & Observabilité', items: ['PostgreSQL', 'MySQL', 'SQLite', 'RBAC', 'Fernet', 'OpenTelemetry', 'Prometheus', 'Jaeger'] },
 ];
 
 export function AboutSection() {
@@ -64,7 +65,7 @@ export function AboutSection() {
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2">
             {[
-              ['2', 'stages réalisés'],
+              ['3', 'stages réalisés'],
               ['12', 'dépôts publics'],
               ['11', 'certifications'],
               ['2', 'diplômes d’ingénieur'],
@@ -86,6 +87,12 @@ export function AboutSection() {
           </div>
           <div className="space-y-5">
             {[
+              {
+                date: '2026',
+                title: 'Assistant ingénieur — Fusion d’images satellitaires',
+                company: 'LISIC — ULCO',
+                details: 'Super-résolution par fusion Sentinel-2 / Sentinel-3 avec décomposition de Tucker parcimonieuse, comparaison de solveurs et modèles NL-JTAE, protocole auto-supervisé et expérimentations GPU sur le cluster Ritchie.'
+              },
               {
                 date: 'Juin 2025 — Sept. 2025',
                 title: 'Assistant ingénieur Data Science & Vision par ordinateur',

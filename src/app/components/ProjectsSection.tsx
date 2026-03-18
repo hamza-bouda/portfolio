@@ -17,46 +17,63 @@ interface Project {
   language: string;
   stars: number;
   updatedAt: string;
+  image: string;
+  status?: string;
 }
 
-const order = ['ask_your_data', 'tucker-fusion-s2s3', 'roadwise', 'roadwise-manager', 'theparfumology', 'TimeSeries'];
+const baseUrl = import.meta.env.BASE_URL;
+const order = ['ask_your_data', 'tucker-fusion-s2s3', 'roadwise', 'roadwise-manager', 'SwipeWear', 'theparfumology', 'TimeSeries'];
 
 const projectCopy: Record<string, Omit<Project, 'name' | 'githubUrl' | 'language' | 'stars' | 'updatedAt'>> = {
   ask_your_data: {
     title: 'Ask Your Data',
     description: 'Plateforme de Business Intelligence conversationnelle : questions en langage naturel, SQL sécurisé, visualisations ECharts et orchestration LangGraph.',
-    technologies: ['FastAPI', 'React', 'LangGraph', 'SQL'],
+    technologies: ['FastAPI', 'React 19', 'LangGraph', 'SQLGlot', 'ECharts', 'SSE', 'Redis Streams'],
     category: 'ai',
+    image: baseUrl + 'projects/ask-your-data.png',
   },
   'tucker-fusion-s2s3': {
     title: 'Tucker Fusion S2/S3',
     description: 'Recherche sur la super-résolution d’images satellitaires par fusion Sentinel-2 / Sentinel-3 et décomposition de Tucker parcimonieuse.',
     technologies: ['PyTorch', 'TensorLy', 'Remote Sensing', 'Deep Learning'],
     category: 'research',
+    image: baseUrl + 'projects/tucker-fusion-s2s3.png',
   },
   roadwise: {
     title: 'RoadWise',
     description: 'Plateforme de signalement et de gestion des défauts routiers avec backend Spring Boot, dashboard React/Electron et application mobile Flutter.',
     technologies: ['Spring Boot', 'React', 'Flutter', 'Firebase'],
     category: 'apps',
+    image: baseUrl + 'projects/roadwise.png',
   },
   'roadwise-manager': {
     title: 'RoadWise Manager',
     description: 'Dashboard desktop pour piloter les signalements, les interventions et les équipes terrain autour de la maintenance routière.',
     technologies: ['TypeScript', 'React', 'Electron', 'Tailwind'],
     category: 'apps',
+    image: baseUrl + 'projects/roadwise-manager.png',
+  },
+  SwipeWear: {
+    title: 'SwipeWear',
+    description: 'Projet en cours : application mobile de découverte de mode seconde main par swipe, avec analyse visuelle, recherche vectorielle et recommandations personnalisées.',
+    technologies: ['Python', 'React Native', 'Expo', 'FashionSigLIP', 'pgvector'],
+    category: 'ai',
+    image: baseUrl + 'projects/swipewear.png',
+    status: 'En cours',
   },
   theparfumology: {
     title: 'Parfumology AI',
     description: 'Application de recommandation de parfums propulsée par IA, personnalisée par occasion, budget et notes olfactives.',
     technologies: ['React', 'Flask', 'LLM', 'SQL'],
     category: 'ai',
+    image: baseUrl + 'projects/parfumology.png',
   },
   TimeSeries: {
     title: 'Financial Time Series',
     description: 'Projet d’analyse et de modélisation prédictive de séries temporelles financières avec notebooks Python.',
     technologies: ['Python', 'Pandas', 'ARIMA', 'Prophet'],
     category: 'ai',
+    image: baseUrl + 'projects/timeseries.png',
   },
 };
 
@@ -99,7 +116,10 @@ export function ProjectsSection() {
         if (!profileResponse.ok || !reposResponse.ok) throw new Error('GitHub indisponible');
         const profile = await profileResponse.json();
         const repos = await reposResponse.json();
-        const selected = order.map((name) => repos.find((repo: any) => repo.name === name)).filter(Boolean).map(toProject).filter(Boolean) as Project[];
+        const selected = order.map((name) => {
+          const repo = repos.find((candidate: any) => candidate.name === name);
+          return repo ? toProject(repo) : fallback.find((project) => project.name === name) || null;
+        }).filter(Boolean) as Project[];
         setProjects(selected.length ? selected : fallback);
         setRepoCount(profile.public_repos ?? repos.length);
         setTotalStars(repos.reduce((sum: number, repo: any) => sum + (repo.stargazers_count || 0), 0));
@@ -153,11 +173,15 @@ export function ProjectsSection() {
           {filteredProjects.map((project, index) => (
             <motion.div key={project.name} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.05 }}>
               <Card className="group h-full overflow-hidden transition-transform duration-300 hover:-translate-y-1">
-                <div className="relative flex h-32 items-end overflow-hidden bg-gradient-to-br from-primary/20 via-primary/5 to-accent/20 p-5">
-                  <div className="absolute right-4 top-4 text-4xl font-semibold text-primary/20">{project.name.slice(0, 2).toUpperCase()}</div>
-                  <div className="relative">
-                    <span className="text-xs uppercase tracking-[0.2em] text-primary">{project.category}</span>
-                    <h3 className="mt-1 text-2xl">{project.title}</h3>
+                <div className="relative h-40 overflow-hidden bg-muted">
+                  <img src={project.image} alt={`Illustration du projet ${project.title}`} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
+                  <div className="absolute inset-x-5 bottom-4 flex items-end justify-between gap-3">
+                    <div>
+                      <span className="text-xs uppercase tracking-[0.2em] text-primary">{project.category}</span>
+                      <h3 className="mt-1 text-2xl text-white drop-shadow-md">{project.title}</h3>
+                    </div>
+                    {project.status && <Badge className="border-green-400/30 bg-green-500/20 text-green-200">{project.status}</Badge>}
                   </div>
                 </div>
                 <CardContent className="flex min-h-[300px] flex-col p-6">
