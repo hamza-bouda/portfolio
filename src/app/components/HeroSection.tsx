@@ -85,32 +85,30 @@ export function HeroSection() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="relative mx-auto w-full max-w-xl"
           >
-            <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-card/80 p-5 shadow-2xl backdrop-blur">
-              <div className="flex items-center gap-2 border-b border-border/70 pb-4">
-                <span className="h-3 w-3 rounded-full bg-red-400" />
-                <span className="h-3 w-3 rounded-full bg-yellow-400" />
-                <span className="h-3 w-3 rounded-full bg-green-400" />
-                <span className="ml-3 font-mono text-xs text-muted-foreground">hamza.py</span>
+            <div className="relative mx-auto flex max-w-md flex-col items-center overflow-hidden rounded-[2rem] border border-primary/20 bg-card/80 px-8 pb-8 pt-10 text-center shadow-2xl backdrop-blur">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/15 via-transparent to-accent/15" />
+              <div className="relative rounded-full bg-gradient-to-br from-primary via-accent to-primary p-1.5 shadow-2xl shadow-primary/20">
+                <div className="h-64 w-64 overflow-hidden rounded-full bg-white ring-4 ring-background/80 sm:h-72 sm:w-72">
+                  <img src={baseUrl + 'profile.jpg'} alt="Portrait de Hamza BOUDA" className="h-full w-full object-cover object-top" />
+                </div>
               </div>
-              <pre className="overflow-x-auto py-7 font-mono text-sm leading-7 text-muted-foreground"><code><span className="text-primary">class</span> <span className="text-foreground">DataScientist</span>:
-    <span className="text-primary">def</span> <span className="text-foreground">__init__</span>(<span className="text-primary">self</span>):
-        self.name = <span className="text-accent">"Hamza BOUDA"</span>
-        self.focus = <span className="text-accent">"Data & IA"</span>
-        self.stack = [
-            <span className="text-accent">"Python"</span>, <span className="text-accent">"SQL"</span>,
-            <span className="text-accent">"Computer Vision"</span>, <span className="text-accent">"LLM"</span>
-        ]
-
-    <span className="text-primary">def</span> <span className="text-foreground">build</span>(<span className="text-primary">self</span>, data):
-        <span className="text-primary">return</span> <span className="text-accent">"useful_solution"</span></code></pre>
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4 text-xs text-muted-foreground">
-                <span className="inline-flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary" /> From data to impact</span>
-                <a href="https://github.com/hamza-bouda" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">github.com/hamza-bouda</a>
+              <div className="relative mt-7">
+                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-green-400/20 bg-green-500/10 px-3 py-1.5 text-xs text-green-300">
+                  <span className="h-2 w-2 rounded-full bg-green-400" /> Disponible pour une alternance
+                </div>
+                <h3 className="text-3xl tracking-tight">Hamza BOUDA</h3>
+                <p className="mt-2 text-muted-foreground">Data Science & Intelligence Artificielle</p>
+                <div className="mt-5 flex flex-wrap justify-center gap-2">
+                  {['Python', 'Computer Vision', 'LLM / RAG'].map((skill) => <Badge key={skill} variant="secondary">{skill}</Badge>)}
+                </div>
+                <a href="https://github.com/hamza-bouda" target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm text-primary hover:underline">
+                  <Sparkles className="h-4 w-4" /> From data to impact
+                </a>
               </div>
             </div>
             <div className="absolute -right-3 -top-5 hidden rounded-2xl border border-primary/20 bg-background p-4 text-center shadow-xl sm:block">
-              <div className="text-2xl">AI</div>
-              <div className="text-xs text-muted-foreground">Data & IA</div>
+              <div className="text-2xl text-primary">3</div>
+              <div className="text-xs text-muted-foreground">stages</div>
             </div>
             <div className="absolute -bottom-5 -left-3 hidden rounded-2xl border border-accent/20 bg-background p-4 text-center shadow-xl sm:block">
               <div className="text-lg">12</div>
