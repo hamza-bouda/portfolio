@@ -38,7 +38,7 @@ export function Header({ activeSection }: HeaderProps) {
             </span>
             <span className="hidden sm:block">
               <span className="block text-lg tracking-tight">Hamza BOUDA</span>
-              <span className="block text-xs text-muted-foreground">Data Science & IA</span>
+              <span className="block text-xs text-muted-foreground">AI Engineering · Data</span>
             </span>
           </button>
 

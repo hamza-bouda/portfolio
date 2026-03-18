@@ -36,7 +36,7 @@ export function HeroSection() {
               transition={{ delay: 0.25 }}
               className="mb-6 text-2xl text-muted-foreground md:text-3xl"
             >
-              Ingénieur Data Science & Intelligence Artificielle
+              AI Engineer · Data Science & Intelligence Artificielle
             </motion.h2>
 
             <motion.p
@@ -45,13 +45,13 @@ export function HeroSection() {
               transition={{ delay: 0.35 }}
               className="mb-8 max-w-2xl text-lg leading-relaxed text-muted-foreground"
             >
-              Étudiant ingénieur en Data Science & IA, je conçois des solutions de <strong className="text-foreground">Computer Vision</strong>, de{' '}
-              <strong className="text-foreground">BI conversationnelle</strong> et de{' '}
-              <strong className="text-foreground">Machine Learning</strong> pour transformer des problèmes réels en produits utiles.
+              Je conçois et déploie des systèmes d’<strong className="text-foreground">AI Engineering</strong> :{' '}
+              <strong className="text-foreground">LLM / RAG</strong>, <strong className="text-foreground">Computer Vision</strong> et{' '}
+              <strong className="text-foreground">Machine Learning</strong>. Ma polyvalence couvre aussi la Data Science, la Data Engineering et la BI.
             </motion.p>
 
             <div className="mb-9 flex flex-wrap gap-3">
-              {['Python', 'Computer Vision', 'LLM / RAG'].map((skill) => (
+              {['AI Engineering', 'LLM / RAG', 'Computer Vision'].map((skill) => (
                 <Badge key={skill} variant="secondary" className="px-3 py-1.5">{skill}</Badge>
               ))}
             </div>
@@ -94,7 +94,7 @@ export function HeroSection() {
               </div>
               <div className="relative mt-5">
                 <h3 className="text-3xl tracking-tight">Hamza BOUDA</h3>
-                <p className="mt-2 text-muted-foreground">Data Science & Intelligence Artificielle</p>
+                <p className="mt-2 text-muted-foreground">AI Engineering · Data Science & IA</p>
                 <div className="mt-5 inline-flex items-center gap-2 text-sm text-primary">
                   <Sparkles className="h-4 w-4" /> Des données à l’impact
                 </div>

@@ -54,7 +54,7 @@ export function AboutSection() {
           <Badge variant="outline" className="mb-4">02 — EXPÉRIENCE & COMPÉTENCES</Badge>
           <h2 className="mb-6 max-w-3xl text-4xl tracking-tight md:text-5xl">Des expériences terrain, de la donnée jusqu’au produit.</h2>
           <p className="max-w-3xl text-lg leading-relaxed text-muted-foreground">
-            Étudiant ingénieur en Data Science & IA en double diplôme entre l’ENSA d’Oujda et l’EILCO à Calais, je recherche une alternance où je peux relier modélisation, ingénierie et impact métier.
+            AI Engineer en formation, en double diplôme entre l’ENSA d’Oujda et l’EILCO à Calais. Je construis des systèmes IA exploitables, tout en mobilisant mes compétences en Data Science, Data Engineering et Business Intelligence.
           </p>
         </motion.div>
 
