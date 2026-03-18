@@ -946,6 +946,191 @@ img {
     line-height: 1.6;
 }
 
+/* ===== GitHub Projects Sync ===== */
+#legacyProjectsGrid {
+    display: none;
+}
+
+.github-overview {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 18px 22px;
+    margin: -12px 0 28px;
+    background: rgba(99, 102, 241, 0.06);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.github-overview-item {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.github-overview-value {
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.github-overview-label {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.github-overview-status {
+    margin-left: auto;
+}
+
+.github-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    box-shadow: 0 0 0 4px rgba(148, 163, 184, 0.12);
+}
+
+.github-status-dot.is-online {
+    background: #34d399;
+    box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.12);
+}
+
+.github-profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent-light);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    margin-left: auto;
+}
+
+.github-profile-link:hover {
+    color: var(--text-primary);
+}
+
+#githubProjectsGrid.github-projects-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.github-project-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 290px;
+    padding: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    transition: var(--transition);
+}
+
+.github-project-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(99, 102, 241, 0.1);
+}
+
+.github-project-card.is-featured {
+    grid-column: span 2;
+    background: linear-gradient(145deg, var(--bg-card), rgba(99, 102, 241, 0.08));
+}
+
+.github-project-top,
+.github-project-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.github-project-top {
+    margin-bottom: 26px;
+}
+
+.github-project-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    color: var(--accent-light);
+    background: rgba(99, 102, 241, 0.12);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.github-project-stats {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+}
+
+.github-project-name {
+    color: var(--text-primary);
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+}
+
+.github-project-description {
+    flex: 1;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    margin-bottom: 20px;
+}
+
+.github-project-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.github-project-language {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+}
+
+.github-language-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-light);
+}
+
+.github-project-footer {
+    margin-top: auto;
+}
+
+.github-project-updated {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.github-project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--accent-light);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+}
+
+.github-project-link:hover {
+    color: var(--text-primary);
+}
+
 /* ===== Skills Section ===== */
 .skills-grid {
     display: grid;
@@ -1550,6 +1735,14 @@ img {
         grid-template-columns: repeat(2, 1fr);
     }
 
+    #githubProjectsGrid.github-projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .github-project-card.is-featured {
+        grid-column: span 2;
+    }
+
     .project-card.featured {
         grid-column: span 2;
     }
@@ -1604,6 +1797,19 @@ img {
 
     .projects-grid {
         grid-template-columns: 1fr;
+    }
+
+    #githubProjectsGrid.github-projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .github-project-card.is-featured {
+        grid-column: span 1;
+    }
+
+    .github-overview-status,
+    .github-profile-link {
+        margin-left: 0;
     }
 
     .project-card.featured {

@@ -24,7 +24,7 @@ const translations = {
     "sec-about": { fr: "À propos de moi", en: "About Me" },
     "sec-experience": { fr: "Expérience professionnelle", en: "Professional Experience" },
     "sec-skills": { fr: "Compétences Techniques", en: "Technical Skills" },
-    "sec-projects": { fr: "Projets Récents", en: "Recent Projects" },
+    "sec-projects": { fr: "Projets GitHub", en: "GitHub Projects" },
     "sec-certifications": { fr: "Certifications", en: "Certifications" },
     "sec-education": { fr: "Formation Académique", en: "Academic Education" },
     "sec-interests": { fr: "Centres d'intérêt", en: "Interests" },
@@ -68,6 +68,14 @@ const translations = {
     "lang-en-lvl": { fr: "Intermédiaire avancé (B2)", en: "Upper Intermediate (B2)" },
 
     // Projects
+    "github-repos": { fr: "dépôts publics", en: "public repositories" },
+    "github-stars": { fr: "étoiles sur mes dépôts", en: "stars on my repositories" },
+    "github-syncing": { fr: "Synchronisation GitHub…", en: "Syncing with GitHub…" },
+    "github-synced": { fr: "Synchronisé à l'instant", en: "Synced just now" },
+    "github-fallback": { fr: "Données GitHub indisponibles — consultez le profil pour voir tous les dépôts.", en: "GitHub data unavailable — visit the profile to see all repositories." },
+    "github-profile": { fr: "Voir le profil complet", en: "View full profile" },
+    "github-language": { fr: "Langage principal", en: "Primary language" },
+    "github-updated": { fr: "Mis à jour", en: "Updated" },
     "proj-featured": { fr: "Featured", en: "Featured" },
     "proj-inprogress": { fr: "Featured – En cours", en: "Featured – In Progress" },
     "proj1-desc": { fr: "Système IA de détection des dégradations routières (92% de précision) déployé sur mobile. A permis de réduire le temps d'inspection terrain de 40% grâce à la géolocalisation automatique et au traitement d'images en temps réel (YOLOv8).", en: "AI road damage detection system (92% accuracy) deployed on mobile. Reduced field inspection time by 40% through automatic geolocation and real-time image processing (YOLOv8)." },

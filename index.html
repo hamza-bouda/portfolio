@@ -360,9 +360,28 @@
     <section class="section section-alt" id="projects">
         <div class="container">
             <h2 class="section-title animate-on-scroll">
-                <span class="section-number">04.</span> Projets
+                <span class="section-number">04.</span> <span data-i18n="sec-projects">Projets GitHub</span>
             </h2>
-            <div class="projects-grid">
+            <div class="github-overview animate-on-scroll" aria-label="Statistiques GitHub">
+                <div class="github-overview-item">
+                    <span class="github-overview-value" id="githubRepoCount">12</span>
+                    <span class="github-overview-label" data-i18n="github-repos">dépôts publics</span>
+                </div>
+                <div class="github-overview-item">
+                    <span class="github-overview-value" id="githubStars">6</span>
+                    <span class="github-overview-label" data-i18n="github-stars">étoiles sur mes dépôts</span>
+                </div>
+                <div class="github-overview-item github-overview-status">
+                    <span class="github-status-dot" id="githubStatusDot"></span>
+                    <span class="github-overview-label" id="githubStatus" data-i18n="github-syncing">Synchronisation GitHub…</span>
+                </div>
+                <a class="github-profile-link" href="https://github.com/hamza-bouda" target="_blank" rel="noopener noreferrer">
+                    <span data-i18n="github-profile">Voir le profil complet</span>
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+            <div class="projects-grid github-projects-grid" id="githubProjectsGrid" aria-live="polite"></div>
+            <div class="projects-grid" id="legacyProjectsGrid">
                 <!-- Featured Projects -->
                 <div class="project-card featured animate-on-scroll">
                     <div class="project-image">

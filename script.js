@@ -393,6 +393,9 @@ function setLanguage(lang) {
             }
             el.classList.remove('fading');
         });
+        if (typeof renderGitHubProjects === 'function' && typeof githubRepositories !== 'undefined' && githubRepositories.length) {
+            renderGitHubProjects(githubRepositories);
+        }
     }, 300);
 }
 
@@ -406,4 +409,166 @@ langToggle.addEventListener('click', () => {
     const newLang = currentLang === 'fr' ? 'en' : 'fr';
     setLanguage(newLang);
 });
+
+// ===== GitHub Projects Sync =====
+const githubRepositories = [];
+const githubFeaturedOrder = [
+    'ask_your_data',
+    'tucker-fusion-s2s3',
+    'roadwise',
+    'roadwise-manager',
+    'theparfumology',
+    'TimeSeries'
+];
+
+const githubProjectCopy = {
+    ask_your_data: {
+        fr: "Plateforme de Business Intelligence conversationnelle : questions en langage naturel, SQL sécurisé, visualisations ECharts et orchestration LangGraph.",
+        en: "Conversational Business Intelligence platform turning natural-language questions into secure SQL, ECharts visualizations, and LangGraph workflows.",
+        tags: ['FastAPI', 'React', 'LangGraph', 'SQL'], featured: true
+    },
+    'tucker-fusion-s2s3': {
+        fr: "Travail de recherche sur la super-résolution d’images satellitaires par fusion Sentinel-2 / Sentinel-3 et décomposition de Tucker parcimonieuse.",
+        en: "Research project on satellite image super-resolution through Sentinel-2 / Sentinel-3 fusion and sparse Tucker decomposition.",
+        tags: ['PyTorch', 'TensorLy', 'Remote Sensing', 'Deep Learning'], featured: true
+    },
+    roadwise: {
+        fr: "Plateforme complète de signalement et de gestion des défauts routiers, avec backend Spring Boot, dashboard React/Electron et application mobile Flutter.",
+        en: "End-to-end road-defect reporting and maintenance platform with a Spring Boot backend, React/Electron dashboard, and Flutter mobile app.",
+        tags: ['Spring Boot', 'React', 'Flutter', 'Firebase']
+    },
+    'roadwise-manager': {
+        fr: "Dashboard desktop pour piloter les signalements, les interventions et les équipes terrain autour de la maintenance routière.",
+        en: "Desktop dashboard for coordinating road reports, maintenance operations, and field teams.",
+        tags: ['React', 'Electron', 'Tailwind']
+    },
+    theparfumology: {
+        fr: "Application de recommandation de parfums propulsée par IA, avec personnalisation par occasion, budget et notes olfactives.",
+        en: "AI-powered perfume recommendation app personalized by occasion, budget, and fragrance notes.",
+        tags: ['React', 'Flask', 'LLM', 'SQL']
+    },
+    TimeSeries: {
+        fr: "Projet d’analyse et de modélisation prédictive de séries temporelles financières avec notebooks Python.",
+        en: "Financial time-series analysis and predictive modeling project built with Python notebooks.",
+        tags: ['Python', 'Pandas', 'ARIMA', 'Prophet']
+    }
+};
+
+const githubFallbackRepositories = [
+    { name: 'ask_your_data', html_url: 'https://github.com/hamza-bouda/ask_your_data', language: 'Python', stargazers_count: 0, updated_at: '2026-08-22T21:38:39Z' },
+    { name: 'tucker-fusion-s2s3', html_url: 'https://github.com/hamza-bouda/tucker-fusion-s2s3', language: 'Python', stargazers_count: 1, updated_at: '2026-08-19T08:38:02Z' },
+    { name: 'roadwise', html_url: 'https://github.com/hamza-bouda/roadwise', language: 'TypeScript', stargazers_count: 1, updated_at: '2026-07-20T21:12:54Z' },
+    { name: 'roadwise-manager', html_url: 'https://github.com/hamza-bouda/roadwise-manager', language: 'TypeScript', stargazers_count: 1, updated_at: '2026-07-20T21:12:48Z' },
+    { name: 'theparfumology', html_url: 'https://github.com/hamza-bouda/theparfumology', language: 'JavaScript', stargazers_count: 0, updated_at: '2026-07-25T14:21:50Z' },
+    { name: 'TimeSeries', html_url: 'https://github.com/hamza-bouda/TimeSeries', language: 'Jupyter Notebook', stargazers_count: 0, updated_at: '2026-07-25T14:21:53Z' }
+];
+
+function githubText(key, fallback) {
+    return window.translations?.[key]?.[currentLang] || fallback;
+}
+
+function createGitHubIcon() {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'currentColor');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = `<path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23.96-.27 1.98-.4 3-.4s2.05.14 3.01.4c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58A12 12 0 0 0 24 12C24 5.37 18.63 0 12 0Z"/>`;
+    return svg;
+}
+
+function renderGitHubProjects(repositories) {
+    const grid = document.getElementById('githubProjectsGrid');
+    if (!grid) return;
+
+    const repoMap = new Map(repositories.map(repo => [repo.name, repo]));
+    const projects = githubFeaturedOrder.map(name => repoMap.get(name) || githubFallbackRepositories.find(repo => repo.name === name)).filter(Boolean);
+    grid.replaceChildren();
+
+    projects.forEach((repo, index) => {
+        const copy = githubProjectCopy[repo.name] || {};
+        const card = document.createElement('article');
+        card.className = `github-project-card animate-on-scroll${copy.featured ? ' is-featured' : ''}`;
+
+        const top = document.createElement('div');
+        top.className = 'github-project-top';
+        const mark = document.createElement('span');
+        mark.className = 'github-project-mark';
+        mark.textContent = repo.name.substring(0, 2).toUpperCase();
+        const stats = document.createElement('span');
+        stats.className = 'github-project-stats';
+        stats.textContent = `★ ${repo.stargazers_count || 0}`;
+        top.append(mark, stats);
+
+        const title = document.createElement('h3');
+        title.className = 'github-project-name';
+        title.textContent = repo.name === 'ask_your_data' ? 'Ask Your Data' : repo.name === 'tucker-fusion-s2s3' ? 'Tucker Fusion S2/S3' : repo.name;
+
+        const description = document.createElement('p');
+        description.className = 'github-project-description';
+        description.textContent = copy[currentLang] || repo.description || githubText('github-fallback', 'Projet GitHub sélectionné.');
+
+        const meta = document.createElement('div');
+        meta.className = 'github-project-meta';
+        const language = document.createElement('span');
+        language.className = 'github-project-language';
+        const languageDot = document.createElement('span');
+        languageDot.className = 'github-language-dot';
+        language.append(languageDot, document.createTextNode(repo.language || 'Code'));
+        meta.append(language);
+        (copy.tags || []).forEach(tag => {
+            const tagEl = document.createElement('span');
+            tagEl.className = 'tech-tag';
+            tagEl.textContent = tag;
+            meta.append(tagEl);
+        });
+
+        const footer = document.createElement('div');
+        footer.className = 'github-project-footer';
+        const updated = document.createElement('span');
+        updated.className = 'github-project-updated';
+        const updatedDate = repo.updated_at ? new Date(repo.updated_at).toLocaleDateString(currentLang === 'en' ? 'en-US' : 'fr-FR', { month: 'short', year: 'numeric' }) : '';
+        updated.textContent = `${githubText('github-updated', 'Mis à jour')} ${updatedDate}`;
+        const link = document.createElement('a');
+        link.className = 'github-project-link';
+        link.href = repo.html_url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.append(createGitHubIcon(), document.createTextNode(githubText('btn-github', 'Voir sur GitHub')));
+        footer.append(updated, link);
+
+        card.append(top, title, description, meta, footer);
+        grid.append(card);
+        requestAnimationFrame(() => card.classList.add('visible'));
+    });
+}
+
+async function loadGitHubProjects() {
+    const status = document.getElementById('githubStatus');
+    const statusDot = document.getElementById('githubStatusDot');
+    const repoCount = document.getElementById('githubRepoCount');
+    const stars = document.getElementById('githubStars');
+
+    renderGitHubProjects(githubFallbackRepositories);
+
+    try {
+        const [profileResponse, reposResponse] = await Promise.all([
+            fetch('https://api.github.com/users/hamza-bouda'),
+            fetch('https://api.github.com/users/hamza-bouda/repos?per_page=100&sort=updated')
+        ]);
+        if (!profileResponse.ok || !reposResponse.ok) throw new Error('GitHub API unavailable');
+        const profile = await profileResponse.json();
+        const repos = await reposResponse.json();
+        githubRepositories.splice(0, githubRepositories.length, ...repos.filter(repo => !repo.private && !repo.fork));
+        repoCount.textContent = profile.public_repos ?? githubRepositories.length;
+        stars.textContent = githubRepositories.reduce((total, repo) => total + (repo.stargazers_count || 0), 0);
+        status.textContent = githubText('github-synced', 'Synchronisé à l’instant');
+        statusDot.classList.add('is-online');
+        renderGitHubProjects(githubRepositories);
+    } catch (error) {
+        status.textContent = githubText('github-fallback', 'Données GitHub indisponibles');
+        statusDot.classList.remove('is-online');
+    }
+}
+
+loadGitHubProjects();
 
