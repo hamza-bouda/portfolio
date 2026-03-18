@@ -6,11 +6,10 @@ export function ThemeToggle() {
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    // Check if user has a preference stored
     const stored = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    
-    if (stored === 'dark' || (!stored && prefersDark)) {
+
+    // Light mode is the default; dark mode is enabled only after an explicit choice.
+    if (stored === 'dark') {
       setIsDark(true);
       document.documentElement.classList.add('dark');
     }
