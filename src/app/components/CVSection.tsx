@@ -1,0 +1,73 @@
+import { motion } from 'motion/react';
+import { Download, ExternalLink, FileText, GraduationCap } from 'lucide-react';
+import { Badge } from './ui/badge';
+import { Button } from './ui/button';
+import { Card, CardContent } from './ui/card';
+
+const baseUrl = import.meta.env.BASE_URL;
+
+export function CVSection() {
+  return (
+    <section id="cv" className="border-t border-border/50 bg-secondary/20 py-24">
+      <div className="container mx-auto px-4">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+          <Badge variant="outline" className="mb-4">03 — PARCOURS</Badge>
+          <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+            <div>
+              <h2 className="mb-5 text-4xl tracking-tight md:text-5xl">Formation, certifications et prochaine étape.</h2>
+              <p className="mb-7 text-lg leading-relaxed text-muted-foreground">
+                Mon double cursus me permet de croiser les fondamentaux de l'ingénierie avec les enjeux concrets de la donnée et de l'intelligence artificielle.
+              </p>
+              <div className="space-y-4">
+                <Card>
+                  <CardContent className="flex gap-4 p-5">
+                    <GraduationCap className="mt-1 h-6 w-6 shrink-0 text-primary" />
+                    <div>
+                      <h3 className="text-lg">Diplôme d'ingénieur en informatique</h3>
+                      <p className="text-sm text-muted-foreground">École d'Ingénieurs du Littoral Côte d'Opale — Calais</p>
+                      <p className="mt-1 text-sm text-primary">Sept. 2025 — Présent</p>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="flex gap-4 p-5">
+                    <GraduationCap className="mt-1 h-6 w-6 shrink-0 text-primary" />
+                    <div>
+                      <h3 className="text-lg">Ingénierie en Science des Données & Cloud Computing</h3>
+                      <p className="text-sm text-muted-foreground">École Nationale des Sciences Appliquées — Oujda</p>
+                      <p className="mt-1 text-sm text-primary">Sept. 2021 — Présent</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+
+            <Card className="overflow-hidden">
+              <CardContent className="p-0">
+                <div className="flex min-h-[390px] flex-col items-center justify-center bg-gradient-to-br from-primary/15 via-background to-accent/15 p-8 text-center">
+                  <FileText className="mb-6 h-20 w-20 text-primary/70" />
+                  <h3 className="mb-3 text-2xl">CV de Hamza BOUDA</h3>
+                  <p className="mb-7 max-w-md text-muted-foreground">
+                    Parcours, expériences, compétences et certifications détaillés dans mon CV.
+                  </p>
+                  <div className="flex flex-col gap-3 sm:flex-row">
+                    <Button asChild size="lg">
+                      <a href={baseUrl + 'Hamza_BOUDA_CV.pdf'} target="_blank" rel="noopener noreferrer">
+                        <ExternalLink className="mr-2 h-4 w-4" /> Consulter
+                      </a>
+                    </Button>
+                    <Button asChild variant="outline" size="lg">
+                      <a href={baseUrl + 'Hamza_BOUDA_CV.pdf'} download>
+                        <Download className="mr-2 h-4 w-4" /> Télécharger
+                      </a>
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
