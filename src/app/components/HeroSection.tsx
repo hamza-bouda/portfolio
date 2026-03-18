@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { ArrowRight, BriefcaseBusiness, Download, Github, Mail, MapPin, Sparkles } from 'lucide-react';
+import { ArrowRight, BriefcaseBusiness, Download, FolderKanban, Mail, MapPin, Sparkles } from 'lucide-react';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 
@@ -7,12 +7,12 @@ const baseUrl = import.meta.env.BASE_URL;
 
 export function HeroSection() {
   return (
-    <section id="home" className="relative flex min-h-screen items-center overflow-hidden pt-24">
+    <section id="home" className="relative flex min-h-0 items-center overflow-hidden pb-14 pt-24 lg:min-h-screen lg:pb-0">
       <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10" />
       <div className="absolute left-1/4 top-1/4 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
       <div className="absolute bottom-1/4 right-1/4 h-72 w-72 rounded-full bg-accent/10 blur-3xl" />
 
-      <div className="container relative z-10 mx-auto px-4 py-20">
+      <div className="container relative z-10 mx-auto px-4 py-12 lg:py-16">
         <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
           <motion.div initial={{ opacity: 0, x: -35 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }}>
             <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-muted/60 px-4 py-2 text-sm text-muted-foreground">
@@ -45,13 +45,13 @@ export function HeroSection() {
               transition={{ delay: 0.35 }}
               className="mb-8 max-w-2xl text-lg leading-relaxed text-muted-foreground"
             >
-              Je conçois des solutions de <strong className="text-foreground">Machine Learning</strong>, de{' '}
-              <strong className="text-foreground">Computer Vision</strong> et de{' '}
-              <strong className="text-foreground">Business Intelligence</strong>, de la donnée brute jusqu'à une application exploitable.
+              Étudiant ingénieur en Data Science & IA, je conçois des solutions de <strong className="text-foreground">Computer Vision</strong>, de{' '}
+              <strong className="text-foreground">BI conversationnelle</strong> et de{' '}
+              <strong className="text-foreground">Machine Learning</strong> pour transformer des problèmes réels en produits utiles.
             </motion.p>
 
             <div className="mb-9 flex flex-wrap gap-3">
-              {['Python', 'Computer Vision', 'LLM / RAG', 'Data Engineering'].map((skill) => (
+              {['Python', 'Computer Vision', 'LLM / RAG'].map((skill) => (
                 <Badge key={skill} variant="secondary" className="px-3 py-1.5">{skill}</Badge>
               ))}
             </div>
@@ -67,14 +67,14 @@ export function HeroSection() {
                   <Download className="mr-2 h-4 w-4" /> Télécharger mon CV
                 </a>
               </Button>
-              <Button asChild variant="ghost" size="lg">
-                <a href="mailto:hamza.bouda@outlook.com"><Mail className="mr-2 h-4 w-4" /> Me contacter</a>
-              </Button>
+              <a href="mailto:hamza.bouda@outlook.com" className="inline-flex h-11 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
+                <Mail className="h-4 w-4" /> Me contacter
+              </a>
             </div>
 
             <div className="flex flex-wrap gap-x-7 gap-y-3 text-sm text-muted-foreground">
               <span className="inline-flex items-center gap-2"><BriefcaseBusiness className="h-4 w-4 text-primary" /> 3 stages</span>
-              <span className="inline-flex items-center gap-2"><Github className="h-4 w-4 text-primary" /> 12 dépôts publics</span>
+              <span className="inline-flex items-center gap-2"><FolderKanban className="h-4 w-4 text-primary" /> 7 projets sélectionnés</span>
               <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" /> Calais, France</span>
             </div>
           </motion.div>
@@ -85,34 +85,20 @@ export function HeroSection() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="relative mx-auto w-full max-w-xl"
           >
-            <div className="relative mx-auto flex max-w-md flex-col items-center overflow-hidden rounded-[2rem] border border-primary/20 bg-card/80 px-8 pb-8 pt-10 text-center shadow-2xl backdrop-blur">
+            <div className="relative mx-auto flex max-w-md flex-col items-center overflow-hidden rounded-[2rem] border border-primary/20 bg-card/80 px-6 pb-7 pt-8 text-center shadow-2xl backdrop-blur sm:px-8">
               <div className="absolute inset-0 bg-gradient-to-br from-primary/15 via-transparent to-accent/15" />
               <div className="relative rounded-full bg-gradient-to-br from-primary via-accent to-primary p-1.5 shadow-2xl shadow-primary/20">
-                <div className="h-64 w-64 overflow-hidden rounded-full bg-white ring-4 ring-background/80 sm:h-72 sm:w-72">
+                <div className="h-48 w-48 overflow-hidden rounded-full bg-white ring-4 ring-background/80 sm:h-56 sm:w-56 lg:h-64 lg:w-64">
                   <img src={baseUrl + 'profile.jpg'} alt="Portrait de Hamza BOUDA" className="h-full w-full object-cover object-top" />
                 </div>
               </div>
-              <div className="relative mt-7">
-                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-green-400/20 bg-green-500/10 px-3 py-1.5 text-xs text-green-300">
-                  <span className="h-2 w-2 rounded-full bg-green-400" /> Disponible pour une alternance
-                </div>
+              <div className="relative mt-5">
                 <h3 className="text-3xl tracking-tight">Hamza BOUDA</h3>
                 <p className="mt-2 text-muted-foreground">Data Science & Intelligence Artificielle</p>
-                <div className="mt-5 flex flex-wrap justify-center gap-2">
-                  {['Python', 'Computer Vision', 'LLM / RAG'].map((skill) => <Badge key={skill} variant="secondary">{skill}</Badge>)}
+                <div className="mt-5 inline-flex items-center gap-2 text-sm text-primary">
+                  <Sparkles className="h-4 w-4" /> Des données à l’impact
                 </div>
-                <a href="https://github.com/hamza-bouda" target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm text-primary hover:underline">
-                  <Sparkles className="h-4 w-4" /> From data to impact
-                </a>
               </div>
-            </div>
-            <div className="absolute -right-3 -top-5 hidden rounded-2xl border border-primary/20 bg-background p-4 text-center shadow-xl sm:block">
-              <div className="text-2xl text-primary">3</div>
-              <div className="text-xs text-muted-foreground">stages</div>
-            </div>
-            <div className="absolute -bottom-5 -left-3 hidden rounded-2xl border border-accent/20 bg-background p-4 text-center shadow-xl sm:block">
-              <div className="text-lg">12</div>
-              <div className="text-xs text-muted-foreground">repos publics</div>
             </div>
           </motion.div>
         </div>

@@ -11,10 +11,10 @@ export function CVSection() {
     <section id="cv" className="border-t border-border/50 bg-secondary/20 py-24">
       <div className="container mx-auto px-4">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <Badge variant="outline" className="mb-4">03 — PARCOURS</Badge>
+          <Badge variant="outline" className="mb-4">03 — FORMATION & CV</Badge>
           <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
-              <h2 className="mb-5 text-4xl tracking-tight md:text-5xl">Formation, certifications et prochaine étape.</h2>
+              <h2 className="mb-5 text-4xl tracking-tight md:text-5xl">Formation et prochaine étape.</h2>
               <p className="mb-7 text-lg leading-relaxed text-muted-foreground">
                 Mon double cursus me permet de croiser les fondamentaux de l'ingénierie avec les enjeux concrets de la donnée et de l'intelligence artificielle.
               </p>
@@ -44,7 +44,7 @@ export function CVSection() {
 
             <Card className="overflow-hidden">
               <CardContent className="p-0">
-                <div className="flex min-h-[390px] flex-col items-center justify-center bg-gradient-to-br from-primary/15 via-background to-accent/15 p-8 text-center">
+                <div className="flex min-h-[330px] flex-col items-center justify-center bg-gradient-to-br from-primary/15 via-background to-accent/15 p-8 text-center">
                   <FileText className="mb-6 h-20 w-20 text-primary/70" />
                   <h3 className="mb-3 text-2xl">CV de Hamza BOUDA</h3>
                   <p className="mb-7 max-w-md text-muted-foreground">

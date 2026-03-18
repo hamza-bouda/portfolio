@@ -2,7 +2,6 @@ import { motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from './ui/button';
-import { Badge } from './ui/badge';
 import { ThemeToggle } from './ThemeToggle';
 
 interface HeaderProps {
@@ -13,8 +12,8 @@ export function Header({ activeSection }: HeaderProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const navItems = [
     { name: 'Accueil', href: '#home' },
-    { name: 'À propos', href: '#about' },
     { name: 'Projets', href: '#projects' },
+    { name: 'Expérience', href: '#about' },
     { name: 'Parcours', href: '#cv' },
     { name: 'Contact', href: '#contact' },
   ];
@@ -57,10 +56,6 @@ export function Header({ activeSection }: HeaderProps) {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Badge variant="secondary" className="hidden bg-green-500/10 text-xs text-green-600 dark:text-green-400 sm:flex">
-              <span className="mr-2 h-2 w-2 rounded-full bg-green-500" />
-              Disponible pour une alternance
-            </Badge>
             <ThemeToggle />
             <Button
               variant="ghost"

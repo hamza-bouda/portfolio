@@ -31,8 +31,8 @@ export default function App() {
       <Header activeSection={activeSection} />
       <main>
         <HeroSection />
-        <AboutSection />
         <ProjectsSection />
+        <AboutSection />
         <CVSection />
         <ContactSection />
       </main>
