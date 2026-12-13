@@ -25,7 +25,7 @@ interface Project {
 }
 
 const baseUrl = import.meta.env.BASE_URL;
-const order = ['ask_your_data', 'SwipeWear', 'tucker-fusion-s2s3', 'agent-data-ml', 'ai-command-center', 'roadwise', 'roadwise-manager', 'theparfumology', 'TimeSeries'];
+const order = ['ask_your_data', 'SwipeWear', 'tucker-fusion-s2s3', 'agent-data-ml', 'ai-command-center', 'roadwise', 'roadwise-manager', 'TimeSeries'];
 const categoryLabels: Record<Category, string> = { all: 'Tous', ai: 'IA & Data', apps: 'Applications', research: 'Recherche' };
 
 const projectCopy: Record<string, Omit<Project, 'name' | 'githubUrl' | 'language' | 'stars' | 'updatedAt'>> = {
@@ -85,13 +85,6 @@ const projectCopy: Record<string, Omit<Project, 'name' | 'githubUrl' | 'language
     category: 'apps',
     image: baseUrl + 'projects/roadwise-manager.png',
   },
-  theparfumology: {
-    title: 'Parfumology AI',
-    description: 'Application de recommandation de parfums personnalisée par occasion, budget et notes olfactives.',
-    technologies: ['React', 'Flask', 'LLM', 'SQL'],
-    category: 'ai',
-    image: baseUrl + 'projects/parfumology.png',
-  },
   TimeSeries: {
     title: 'Financial Time Series',
     description: 'Analyse et modélisation prédictive de séries temporelles financières avec notebooks Python.',
@@ -104,7 +97,7 @@ const projectCopy: Record<string, Omit<Project, 'name' | 'githubUrl' | 'language
 const fallback: Project[] = order.map((name) => ({
   name,
   githubUrl: 'https://github.com/hamza-bouda/' + name,
-  language: name === 'roadwise' || name === 'roadwise-manager' || name === 'ai-command-center' ? 'TypeScript' : name === 'theparfumology' ? 'JavaScript' : name === 'TimeSeries' ? 'Jupyter Notebook' : 'Python',
+  language: name === 'roadwise' || name === 'roadwise-manager' || name === 'ai-command-center' ? 'TypeScript' : name === 'TimeSeries' ? 'Jupyter Notebook' : 'Python',
   stars: name === 'tucker-fusion-s2s3' || name === 'roadwise' || name === 'roadwise-manager' ? 1 : 0,
   updatedAt: '2026-08-01T00:00:00Z',
   ...projectCopy[name],

@@ -149,7 +149,7 @@ export function AboutSection() {
           <div className="grid grid-cols-3 gap-3 self-start">
             {[
               ['3', 'stages'],
-              ['9', 'projets sélectionnés'],
+              ['8', 'projets sélectionnés'],
               ['2', 'diplômes d’ingénieur'],
             ].map(([number, label]) => (
               <Card key={label}>

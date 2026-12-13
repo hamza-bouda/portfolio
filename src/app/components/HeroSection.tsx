@@ -74,7 +74,7 @@ export function HeroSection() {
 
             <div className="flex flex-wrap gap-x-7 gap-y-3 text-sm text-muted-foreground">
               <span className="inline-flex items-center gap-2"><BriefcaseBusiness className="h-4 w-4 text-primary" /> 3 stages</span>
-              <span className="inline-flex items-center gap-2"><FolderKanban className="h-4 w-4 text-primary" /> 9 projets sélectionnés</span>
+              <span className="inline-flex items-center gap-2"><FolderKanban className="h-4 w-4 text-primary" /> 8 projets sélectionnés</span>
               <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" /> Calais, France</span>
             </div>
           </motion.div>
