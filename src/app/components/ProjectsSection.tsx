@@ -86,8 +86,8 @@ const projectCopy: Record<string, Omit<Project, 'name' | 'githubUrl' | 'language
   },
   TimeSeries: {
     title: 'Financial Time Series',
-    description: 'Analyse et modélisation prédictive de séries temporelles financières avec notebooks Python.',
-    technologies: ['Pandas', 'ARIMA', 'Prophet'],
+    description: 'Prévision du cours BTC/USDT (données Binance) : analyse exploratoire, tests de stationnarité et modèle ARIMA validé en walk-forward.',
+    technologies: ['Pandas', 'statsmodels', 'ARIMA'],
     category: 'ai',
     image: baseUrl + 'projects/timeseries.webp',
   },
