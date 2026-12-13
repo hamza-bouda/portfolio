@@ -46,7 +46,7 @@ export function CVSection() {
                 <li>Machine Learning Specialization — DeepLearning.AI (2024)</li>
                 <li>Time Series Analysis with Python — 365 Data Science (2024)</li>
               </ul>
-              <p className="mt-4 text-sm text-muted-foreground">Français courant · Anglais courant professionnel (TOEIC B2)</p>
+              <p className="mt-4 text-sm text-muted-foreground">Arabe : langue maternelle · Français courant · Anglais courant professionnel (TOEIC 910/990)</p>
             </div>
 
             <Card className="overflow-hidden">
