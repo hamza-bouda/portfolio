@@ -1,25 +1,36 @@
 import { motion } from 'motion/react';
-import { Brain, Database, Eye, MessageSquare } from 'lucide-react';
+import { Brain, Database, ExternalLink, Eye, MessageSquare } from 'lucide-react';
 import { Card, CardContent } from './ui/card';
 import { Badge } from './ui/badge';
 
 const experiences = [
   {
-    date: '2026',
-    title: 'Assistant ingénieur — Fusion d’images satellitaires',
+    date: 'Juin 2026 — Sept. 2026',
+    title: 'Stagiaire Ingénieur R&D — Deep Learning & images satellitaires',
     company: 'LISIC — ULCO',
     results: [
       'Super-résolution par fusion Sentinel-2 / Sentinel-3 avec décomposition de Tucker parcimonieuse.',
       'Comparaison de solveurs et modèles NL-JTAE avec protocole auto-supervisé et expérimentations GPU sur cluster Ritchie.',
+      'Benchmark sur 20 scènes : erreur ERGAS réduite de 8 % par rapport à une méthode fondée sur la décomposition CP.',
     ],
   },
   {
-    date: 'Juin 2025 — Sept. 2025',
-    title: 'Assistant ingénieur Data Science & Vision par ordinateur',
+    date: 'Déc. 2025 — Avr. 2026',
+    title: 'Porteur de projet — AIAFS (AI Anti-Flood System)',
+    company: 'Pépite Hauts-de-France',
+    results: [
+      'Pipelines ETL Talend et PostgreSQL pour préparer les mesures de stations du Pas-de-Calais.',
+      'Prévision du niveau des rivières à 5 heures (LSTM, RNN, XGBoost) : MAE réduite de 10 % face à la persistance, restitution par API Flask.',
+    ],
+  },
+  {
+    date: 'Juil. 2025 — Sept. 2025',
+    title: 'Stage Assistant Ingénieur — Computer Vision & déploiement',
     company: 'Ministère de l’Équipement, du Transport, de la Logistique et de l’Eau',
     results: [
       'SmartRoute+ : détection de 7 types de dégradations routières sur un dataset de 3 000+ images.',
       'Benchmark YOLOv8 / Faster R-CNN / SSD, puis intégration dans une application Flutter avec backend Flask.',
+      'YOLO retenu comme meilleur modèle, avec plus de 87 % de détections correctes sur le jeu de test.',
     ],
   },
   {
@@ -41,9 +52,9 @@ const skills = [
 ];
 
 const techGroups = [
-  { category: 'Fondamentaux', items: ['Python', 'SQL', 'Pandas', 'NumPy'] },
-  { category: 'IA & Data', items: ['PyTorch', 'YOLOv8', 'LangGraph', 'SQLGlot', 'XGBoost'] },
-  { category: 'Production', items: ['FastAPI', 'React', 'PostgreSQL', 'Docker', 'Power BI', 'Git'] },
+  { category: 'Fondamentaux', items: ['Python', 'SQL', 'Java', 'C', 'R', 'Pandas', 'NumPy'] },
+  { category: 'IA & Data', items: ['PyTorch', 'TensorFlow/Keras', 'Scikit-learn', 'XGBoost', 'YOLOv8', 'LangGraph', 'SQLGlot'] },
+  { category: 'Production', items: ['FastAPI', 'Flask', 'React', 'PostgreSQL', 'Talend', 'Apache Spark', 'Docker', 'Power BI', 'Git'] },
 ];
 
 export function AboutSection() {
@@ -79,6 +90,22 @@ export function AboutSection() {
               </Card>
             ))}
           </div>
+        </div>
+
+        <div className="mt-16">
+          <div className="mb-8">
+            <Badge variant="outline" className="mb-3">PUBLICATION</Badge>
+            <h3 className="text-3xl">Recherche publiée.</h3>
+          </div>
+          <Card>
+            <CardContent className="p-6">
+              <h4 className="text-xl">SmartRoute+: Toward Intelligent Road Maintenance Ecosystems Through Deep Learning and Mobile Crowdsensing in Morocco</h4>
+              <p className="mt-2 text-sm text-muted-foreground">Y. Belaoufi, H. Bouda, A. El Hannaoui, M. Mzioud, O. Sefraoui — Springer, Lecture Notes in Networks and Systems, vol. 1845 (ICSMAI 2025), 2026.</p>
+              <a href="https://doi.org/10.1007/978-3-032-18897-7_13" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm text-primary hover:underline">
+                Lire sur Springer <ExternalLink className="h-4 w-4" />
+              </a>
+            </CardContent>
+          </Card>
         </div>
 
         <div className="mt-16">
@@ -122,7 +149,7 @@ export function AboutSection() {
           <div className="grid grid-cols-3 gap-3 self-start">
             {[
               ['3', 'stages'],
-              ['7', 'projets sélectionnés'],
+              ['9', 'projets sélectionnés'],
               ['2', 'diplômes d’ingénieur'],
             ].map(([number, label]) => (
               <Card key={label}>

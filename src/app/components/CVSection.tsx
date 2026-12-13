@@ -23,9 +23,9 @@ export function CVSection() {
                   <CardContent className="flex gap-4 p-5">
                     <GraduationCap className="mt-1 h-6 w-6 shrink-0 text-primary" />
                     <div>
-                      <h3 className="text-lg">Diplôme d'ingénieur en informatique</h3>
+                      <h3 className="text-lg">Diplôme d'ingénieur — Génie Informatique</h3>
                       <p className="text-sm text-muted-foreground">École d'Ingénieurs du Littoral Côte d'Opale — Calais</p>
-                      <p className="mt-1 text-sm text-primary">Sept. 2025 — Présent</p>
+                      <p className="mt-1 text-sm text-primary">2025 — 2027</p>
                     </div>
                   </CardContent>
                 </Card>
@@ -33,13 +33,20 @@ export function CVSection() {
                   <CardContent className="flex gap-4 p-5">
                     <GraduationCap className="mt-1 h-6 w-6 shrink-0 text-primary" />
                     <div>
-                      <h3 className="text-lg">Ingénierie en Science des Données & Cloud Computing</h3>
+                      <h3 className="text-lg">Diplôme d'ingénieur — Data Science & Cloud Computing</h3>
                       <p className="text-sm text-muted-foreground">École Nationale des Sciences Appliquées — Oujda</p>
-                      <p className="mt-1 text-sm text-primary">Sept. 2021 — Présent</p>
+                      <p className="mt-1 text-sm text-primary">2021 — 2027</p>
                     </div>
                   </CardContent>
                 </Card>
               </div>
+              <h3 className="mb-3 mt-8 text-xl">Certifications</h3>
+              <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+                <li>AWS Academy Cloud Foundations — AWS (2025)</li>
+                <li>Machine Learning Specialization — DeepLearning.AI (2024)</li>
+                <li>Time Series Analysis with Python — 365 Data Science (2024)</li>
+              </ul>
+              <p className="mt-4 text-sm text-muted-foreground">Français courant · Anglais courant professionnel (TOEIC B2)</p>
             </div>
 
             <Card className="overflow-hidden">

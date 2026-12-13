@@ -17,7 +17,7 @@ export function HeroSection() {
           <motion.div initial={{ opacity: 0, x: -35 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }}>
             <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-muted/60 px-4 py-2 text-sm text-muted-foreground">
               <span className="h-2 w-2 rounded-full bg-green-500" />
-              À la recherche d'une alternance dès septembre
+              Disponible début mars 2027 — stage PFE de 6 mois
             </div>
 
             <motion.h1
@@ -36,7 +36,7 @@ export function HeroSection() {
               transition={{ delay: 0.25 }}
               className="mb-6 text-2xl text-muted-foreground md:text-3xl"
             >
-              AI Engineer · Data Science & Intelligence Artificielle
+              Élève ingénieur · Data & Intelligence Artificielle
             </motion.h2>
 
             <motion.p
@@ -74,7 +74,7 @@ export function HeroSection() {
 
             <div className="flex flex-wrap gap-x-7 gap-y-3 text-sm text-muted-foreground">
               <span className="inline-flex items-center gap-2"><BriefcaseBusiness className="h-4 w-4 text-primary" /> 3 stages</span>
-              <span className="inline-flex items-center gap-2"><FolderKanban className="h-4 w-4 text-primary" /> 7 projets sélectionnés</span>
+              <span className="inline-flex items-center gap-2"><FolderKanban className="h-4 w-4 text-primary" /> 9 projets sélectionnés</span>
               <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" /> Calais, France</span>
             </div>
           </motion.div>

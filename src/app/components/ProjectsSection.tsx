@@ -21,10 +21,11 @@ interface Project {
   status?: string;
   featured?: boolean;
   isPrivate?: boolean;
+  privateLabel?: string;
 }
 
 const baseUrl = import.meta.env.BASE_URL;
-const order = ['ask_your_data', 'SwipeWear', 'tucker-fusion-s2s3', 'roadwise', 'roadwise-manager', 'theparfumology', 'TimeSeries'];
+const order = ['ask_your_data', 'SwipeWear', 'tucker-fusion-s2s3', 'agent-data-ml', 'ai-command-center', 'roadwise', 'roadwise-manager', 'theparfumology', 'TimeSeries'];
 const categoryLabels: Record<Category, string> = { all: 'Tous', ai: 'IA & Data', apps: 'Applications', research: 'Recherche' };
 
 const projectCopy: Record<string, Omit<Project, 'name' | 'githubUrl' | 'language' | 'stars' | 'updatedAt'>> = {
@@ -39,7 +40,7 @@ const projectCopy: Record<string, Omit<Project, 'name' | 'githubUrl' | 'language
   SwipeWear: {
     title: 'SwipeWear',
     description: 'Projet en cours : application mobile de découverte de mode seconde main par swipe, avec analyse visuelle, recherche vectorielle et recommandations personnalisées.',
-    technologies: ['React Native', 'Expo', 'FashionSigLIP', 'pgvector'],
+    technologies: ['Flutter', 'FashionSigLIP', 'pgvector', 'Docker'],
     category: 'ai',
     image: baseUrl + 'projects/swipewear.png',
     status: 'En cours',
@@ -53,6 +54,22 @@ const projectCopy: Record<string, Omit<Project, 'name' | 'githubUrl' | 'language
     category: 'research',
     image: baseUrl + 'projects/tucker-fusion-s2s3.png',
     featured: true,
+    isPrivate: true,
+    privateLabel: 'Recherche en laboratoire',
+  },
+  'agent-data-ml': {
+    title: 'Assistant Données',
+    description: 'Agent qui mène l’analyse d’un fichier CSV de bout en bout : nettoyage validé par l’utilisateur, modèles, rapport vérifié par le code.',
+    technologies: ['LangGraph', 'FastAPI', 'LLM'],
+    category: 'ai',
+    image: baseUrl + 'projects/assistant-donnees.svg',
+  },
+  'ai-command-center': {
+    title: 'AI Command Center',
+    description: 'Application desktop Windows pour piloter Claude Code et OpenAI Codex depuis une seule interface : workflows, multi-agents et extensions MCP.',
+    technologies: ['TypeScript', 'MCP', 'Multi-agents'],
+    category: 'apps',
+    image: baseUrl + 'projects/ai-command-center.svg',
   },
   roadwise: {
     title: 'RoadWise',
@@ -87,7 +104,7 @@ const projectCopy: Record<string, Omit<Project, 'name' | 'githubUrl' | 'language
 const fallback: Project[] = order.map((name) => ({
   name,
   githubUrl: 'https://github.com/hamza-bouda/' + name,
-  language: name === 'roadwise' || name === 'roadwise-manager' ? 'TypeScript' : name === 'theparfumology' ? 'JavaScript' : name === 'TimeSeries' ? 'Jupyter Notebook' : 'Python',
+  language: name === 'roadwise' || name === 'roadwise-manager' || name === 'ai-command-center' ? 'TypeScript' : name === 'theparfumology' ? 'JavaScript' : name === 'TimeSeries' ? 'Jupyter Notebook' : 'Python',
   stars: name === 'tucker-fusion-s2s3' || name === 'roadwise' || name === 'roadwise-manager' ? 1 : 0,
   updatedAt: '2026-08-01T00:00:00Z',
   ...projectCopy[name],
@@ -145,7 +162,7 @@ export function ProjectsSection() {
               </p>
             </div>
             <div className="flex flex-wrap gap-2 text-sm">
-              <span className="rounded-full border px-3 py-1.5">7 projets sélectionnés</span>
+              <span className="rounded-full border px-3 py-1.5">{order.length} projets sélectionnés</span>
               <span className="rounded-full border px-3 py-1.5">3 stages</span>
             </div>
           </div>
@@ -184,7 +201,7 @@ export function ProjectsSection() {
                   <div className="mt-6 flex items-center justify-between gap-3 border-t pt-4 text-xs text-muted-foreground">
                     <span>Mis à jour {new Date(project.updatedAt).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' })}</span>
                     {project.isPrivate ? (
-                      <span className="text-right text-primary">Projet privé · en cours</span>
+                      <span className="text-right text-primary">{project.privateLabel ?? 'Projet privé · en cours'}</span>
                     ) : (
                       <Button asChild variant="ghost" size="sm" className="group/btn">
                         <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
@@ -202,7 +219,7 @@ export function ProjectsSection() {
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           {activeCategory === 'all' && (
             <Button variant="outline" size="lg" onClick={() => setShowAllProjects((visible) => !visible)}>
-              {showAllProjects ? 'Réduire la sélection' : 'Voir les 4 autres projets'}
+              {showAllProjects ? 'Réduire la sélection' : `Voir les ${projects.filter((project) => !project.featured).length} autres projets`}
             </Button>
           )}
           <Button asChild variant="outline" size="lg">

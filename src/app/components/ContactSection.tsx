@@ -19,7 +19,7 @@ export function ContactSection() {
           <Badge variant="outline" className="mb-4">04 — CONTACT</Badge>
           <h2 className="mb-5 text-4xl tracking-tight md:text-5xl">Construisons quelque chose d'utile.</h2>
           <p className="mx-auto mb-9 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Je suis ouvert à une alternance en AI Engineering, Data Science, Data Engineering ou Business Intelligence. Un projet, une équipe ou une question ? Échangeons.
+            Je recherche un stage PFE de 6 mois à partir de début mars 2027, en AI Engineering, Data Science, Data Engineering ou Business Intelligence. Un projet, une équipe ou une question ? Échangeons.
           </p>
           <Button asChild size="lg" className="mb-12">
             <a href="mailto:hamza.bouda@outlook.com"><Send className="mr-2 h-4 w-4" /> Envoyer un email</a>
