@@ -68,7 +68,7 @@ export function ExperienceFlow() {
             <div className="relative pl-8">
               <span aria-hidden="true" className="absolute left-0 top-1.5 size-3 rounded-full bg-green-500 ring-4 ring-green-500/20" />
               <p className="text-sm font-medium text-primary">Mars 2027</p>
-              <h4 className="mt-1 text-xl">Stage PFE de 6 mois, dans votre équipe</h4>
+              <h3 className="mt-1 text-xl">Stage PFE de 6 mois, dans votre équipe</h3>
             </div>
             <Button asChild size="lg">
               <a href="mailto:hamza.bouda@outlook.com"><Mail className="mr-2 h-4 w-4" /> Me contacter</a>
@@ -82,7 +82,7 @@ export function ExperienceFlow() {
           <Card>
             <CardContent className="p-5 md:p-8">
               <p className="text-sm font-medium text-primary">{date}</p>
-              <h4 className="mt-1 text-xl md:text-2xl">{title}</h4>
+              <h3 className="mt-1 text-xl md:text-2xl">{title}</h3>
               <p className="mb-7 mt-1 text-muted-foreground">{company}</p>
               <Flow steps={steps} />
             </CardContent>

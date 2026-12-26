@@ -11,7 +11,7 @@ export function CVSection() {
     <section id="cv" className="border-t border-border/50 bg-secondary/20 py-14 sm:py-20 lg:py-24">
       <div className="container mx-auto px-4">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <Badge variant="outline" className="mb-4">03 — FORMATION & CV</Badge>
+          <Badge variant="outline" className="mb-4">04 — FORMATION & CV</Badge>
           <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
               <h2 className="mb-5 text-4xl tracking-tight md:text-5xl">Formation et prochaine étape.</h2>

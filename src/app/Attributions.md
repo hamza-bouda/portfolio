@@ -9,3 +9,5 @@ Images de `public/captures` :
 - Financial Time Series : graphique du notebook `01_data_ingestion.ipynb` du projet.
 - RoadWise : [« Gurt Pothole »](https://www.flickr.com/photos/x1brett/8465007686) de Brett Jordan, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), recadrée. Détection faite par le modèle de RoadWise.
 - Tucker Fusion : port de Calais, contient des données Copernicus Sentinel-3 (300 m) et Sentinel-2 (10 m) modifiées, 7 septembre 2023.
+
+Logos de `public/logos` : [Devicon](https://github.com/devicons/devicon) (MIT), [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0 : Talend, Ultralytics, Power BI), [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT : MCP, LangGraph), et les dépôts de SQLGlot et de XGBoost. Les marques appartiennent à leurs propriétaires.

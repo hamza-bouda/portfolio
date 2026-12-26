@@ -3,6 +3,7 @@ import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
 import { ProjectsSection } from './components/ProjectsSection';
+import { TechnologiesSection } from './components/Technologies';
 import { CVSection } from './components/CVSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
@@ -11,7 +12,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
-    const sections = ['home', 'about', 'projects', 'cv', 'contact'];
+    const sections = ['home', 'projects', 'skills', 'about', 'cv', 'contact'];
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 140;
       const current = sections.find((section) => {
@@ -32,6 +33,7 @@ export default function App() {
       <main>
         <HeroSection />
         <ProjectsSection />
+        <TechnologiesSection />
         <AboutSection />
         <CVSection />
         <ContactSection />

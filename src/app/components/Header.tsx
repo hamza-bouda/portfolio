@@ -13,6 +13,7 @@ export function Header({ activeSection }: HeaderProps) {
   const navItems = [
     { name: 'Accueil', href: '#home' },
     { name: 'Projets', href: '#projects' },
+    { name: 'Technologies', href: '#skills' },
     { name: 'Expérience', href: '#about' },
     { name: 'Parcours', href: '#cv' },
     { name: 'Contact', href: '#contact' },
@@ -42,7 +43,7 @@ export function Header({ activeSection }: HeaderProps) {
             </span>
           </button>
 
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Navigation principale">
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Navigation principale">
             {navItems.map((item) => (
               <Button
                 key={item.href}
@@ -60,7 +61,7 @@ export function Header({ activeSection }: HeaderProps) {
             <Button
               variant="ghost"
               size="sm"
-              className="h-9 w-9 rounded-full md:hidden"
+              className="h-9 w-9 rounded-full lg:hidden"
               onClick={() => setIsMobileMenuOpen((open) => !open)}
               aria-label="Ouvrir le menu"
             >
@@ -73,7 +74,7 @@ export function Header({ activeSection }: HeaderProps) {
           <motion.nav
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
-            className="border-t border-border/50 pt-3 md:hidden"
+            className="border-t border-border/50 pt-3 lg:hidden"
             aria-label="Navigation mobile"
           >
             <div className="flex flex-col gap-1">

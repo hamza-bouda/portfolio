@@ -16,7 +16,7 @@ export function ContactSection() {
     <section id="contact" className="border-t border-border/50 py-14 sm:py-20 lg:py-24">
       <div className="container mx-auto px-4">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mx-auto max-w-4xl text-center">
-          <Badge variant="outline" className="mb-4">04 — CONTACT</Badge>
+          <Badge variant="outline" className="mb-4">05 — CONTACT</Badge>
           <h2 className="mb-5 text-4xl tracking-tight md:text-5xl">Construisons quelque chose d'utile.</h2>
           <p className="mx-auto mb-9 max-w-2xl text-lg leading-relaxed text-muted-foreground">
             Je recherche un stage PFE de 6 mois à partir de début mars 2027, en AI Engineering, Data Science, Data Engineering ou Business Intelligence. Un projet, une équipe ou une question ? Échangeons.
