@@ -2,11 +2,15 @@ import { useState, useEffect } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { Button } from './ui/button';
 
+// Le stockage peut être bloqué par le navigateur : le thème marche alors sans être mémorisé.
+const readTheme = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
+const saveTheme = (theme: string) => { try { localStorage.setItem('theme', theme); } catch { /* sans mémoire */ } };
+
 export function ThemeToggle() {
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem('theme');
+    const stored = readTheme();
 
     // Light mode is the default; dark mode is enabled only after an explicit choice.
     if (stored === 'dark') {
@@ -21,10 +25,10 @@ export function ThemeToggle() {
     
     if (newTheme) {
       document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
+      saveTheme('dark');
     } else {
       document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
+      saveTheme('light');
     }
   };
 
@@ -40,7 +44,7 @@ export function ThemeToggle() {
       ) : (
         <Moon className="h-4 w-4" />
       )}
-      <span className="sr-only">Toggle theme</span>
+      <span className="sr-only">Changer de thème</span>
     </Button>
   );
 }
