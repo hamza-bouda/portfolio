@@ -1,21 +1,18 @@
-# convertit les rendus en WebP pour le site
-import os,sys,glob
+"""Convertit rendus/*.png en WebP transparents pour le site, avec des ombres brunes plutôt que noires."""
+import glob,os,shutil
+import numpy as np
 from PIL import Image
-D=os.path.dirname(os.path.abspath(__file__)); OUT=D+'/../public/maquette/'
-def save(im,path,q): im.save(path,quality=q,method=6)
-tot=0
-for t in ('jour','nuit'):
-    o=OUT+t+'/'; os.makedirs(o,exist_ok=True)
-    for f in sorted(glob.glob(f'{D}/rendus/{t}/*.png')):
-        n=os.path.basename(f)[:-4]
-        if n[0]=='_': continue
-        name={'hero':'accueil','herom':'accueil-m'}.get(n,n); p=o+name+'.webp'
-        if os.path.exists(p) and os.path.getmtime(p)>os.path.getmtime(f): continue
-        im=Image.open(f).convert('RGB')
-        if n=='contact': im=im.crop((60,170,1490,1600))  # le bord du sol se voit en haut
-        if n[0]=='m' and n[1:].isdigit(): save(im,p,58)
-        else:
-            save(im,p,88 if n[0]=='h' else 80)
-            if n[0]=='s': save(im.resize((800,800),Image.LANCZOS),o+n+'-s.webp',78)
-            if n=='hero': save(im.resize((1440,900),Image.LANCZOS),o+'accueil-s.webp',88)
-    fs=glob.glob(o+'*.webp'); print(t,len(fs),round(sum(map(os.path.getsize,fs))/2**20,1),'Mo')
+D=os.path.dirname(os.path.abspath(__file__)); OUT=D+'/../public/maquette/'; os.makedirs(OUT,exist_ok=True)
+def load(path):
+    a=np.array(Image.open(path).convert('RGBA')).astype(np.float32); rgb,alpha=a[...,:3],a[...,3:]
+    shade=np.clip(1-rgb.max(-1,keepdims=True)/14,0,1)*(alpha<250); alpha=np.where(alpha<4,0,alpha)
+    return Image.fromarray(np.concatenate([rgb*(1-shade)+np.array([26,17,9])*shade,alpha*(1-shade*.18)],-1).round().clip(0,255).astype('uint8'),'RGBA')
+def save(im,name,width=None):
+    if width: im=im.resize((width,round(im.height*width/im.width)),Image.LANCZOS)
+    im.save(OUT+name+'.webp',quality=80,alpha_quality=85,method=6)
+for path in sorted(glob.glob(D+'/rendus/[!_]*.png')):
+    name=os.path.basename(path)[:-4]; im=load(path); save(im,name)
+    save(im,name+'-s',{'accueil':1440,'tel':720}.get(name,640))
+for name in ('accueil','tel','plaques'):
+    if os.path.exists(D+f'/rendus/{name}.json'): shutil.copy(D+f'/rendus/{name}.json',D+f'/../src/app/maquette/{name}.json')
+print(round(sum(os.path.getsize(p) for p in glob.glob(OUT+'*.webp'))/2**20,2),'Mo')

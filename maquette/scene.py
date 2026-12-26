@@ -236,8 +236,8 @@ def container(name,loc,turn,color,img=None):
         for z in (.02,H-.13): box(.11,Dp-.2,.12,(a*(W/2-.04),0,z),key,.012,parent=e)
 def cloud():
     box(9.0,3.9,.12,(0,2.55,0),'concrete',.02)
-    container('PostgreSQL',(-2.25,1.75,.12),0,'#2f5673','boxPostgreSQL'); container('FastAPI',(2.2,1.8,.12),-.02,'#dedcd4','boxFastAPI')
-    container('React',(-1.2,1.85,1.83),.045,'#b8200f','boxReact'); container('a',(-2.2,3.6,.12),.01,'#c8c5bb'); container('b',(2.25,3.62,.12),0,'#6f7678'); container('c',(2.5,3.6,1.83),-.03,'#2f5673')
+    container('PostgreSQL',(-2.25,1.75,.12),0,'#34322f','boxPostgreSQL'); container('FastAPI',(2.2,1.8,.12),-.02,'#dedcd4','boxFastAPI')
+    container('React',(-1.2,1.85,1.83),.045,'#b8200f','boxReact'); container('a',(-2.2,3.6,.12),.01,'#c8c5bb'); container('b',(2.25,3.62,.12),0,'#b9b2a6'); container('c',(2.5,3.6,1.83),-.03,'#34322f')
 
 def software():
     e=empty((-1.15,3.35,0),(0,0,.04)); W,H=5.9,3.42
@@ -253,10 +253,14 @@ if os.environ.get('NIGHT'): x.set(emit=lin('#ffe2b8'),es=.55)
 plain('gravel','#77726a',.9); x=plain('tilew','#e9e8e4',.45); x.set(coat=.1)
 BUILD=dict(languages=languages,engineering=engineering,analysis=analysis,learning=learning,vision=vision,generative=generative,cloud=cloud,software=software)
 ONLY=os.environ.get('ONLY'); O_=None
+SOCLE,OBJET=[],[]  # objets de chaque terrasse, pour les montrer séparément
+def fresh(seen): return [o for o in col.objects if o.name not in seen]
 for i,st in enumerate(ST):
-    terrace(i,st); at(ORI[i]); O_=ORI[i]
+    a={o.name for o in col.objects}; terrace(i,st); SOCLE.append(fresh(a)); at(ORI[i]); O_=ORI[i]; a={o.name for o in col.objects}
     if not ONLY or st['id'] in ONLY.split(','): BUILD[st['id']]()
+    OBJET.append(fresh(a))
 # le fil rouge
+seen={o.name for o in col.objects}
 at(Vector((0,0,0))); stops=[]
 for i,(px,pz,h) in enumerate(PLOTS):
     way=-1 if pz==-1 else 1
@@ -264,5 +268,6 @@ for i,(px,pz,h) in enumerate(PLOTS):
         q=ORI[i]+Vector((s*4.55,-.62,0)); cyl(.045,1.05,q,'steel',.01,n=20); cyl(.075,.06,q+Vector((0,0,1.02)),'steel',.02,n=20); stops.append(q+Vector((0,0,1.0)))
 for a,b in zip(stops,stops[1:]):
     L=(b-a).length; tube([a.lerp(b,t)-Vector((0,0,4*t*(1-t)*L*.022)) for t in np.linspace(0,1,17)],.026,'cord',res=3)
+FIL=fresh(seen)
 # sol et lumières
 at(Vector((0,0,0))); f=plane(700,700,(0,0,0),(0,0,0),'floor')

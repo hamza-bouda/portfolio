@@ -15,7 +15,7 @@ def frame(pts,rect,yaw,pit,aspect):
 def corners(o,x0,x1,y0,y1,z0,z1): return [(o.x+x,o.y+y,o.z+z) for x in (x0,x1) for y in (y0,y1) for z in (z0,z1)]
 ALL=[c for o in ORI for c in corners(o,-4.8,4.8,-4.8,4.8,-o.z,3.9)]
 def station(i,aspect=1.,yaw=.34,pit=.49): return frame(corners(ORI[i],-4.75,4.75,-4.75,4.3,-1.0,3.6),(-.85,.85,.86,-.9),yaw,pit,aspect)
-HERO=frame(ALL,(-.42,.97,.86,-.93),.44,.5,1.6); HEROM=frame(ALL,(-.97,.97,.36,-.94),.3,.58,.5)
+HERO=frame(ALL,(-.42,.97,.86,-.93),.44,.5,1.6); TEL=frame(ALL,(-.95,.93,.96,-.94),.13,.68,.72)
 cam_d=bpy.data.cameras.new('c'); cam=bpy.data.objects.new('c',cam_d); col.objects.link(cam); sc.camera=cam
 cam_d.sensor_fit='VERTICAL'; cam_d.angle=FOV; cam_d.clip_end=900
 def use(p,w,h,focus=None,blur=1.):
@@ -27,8 +27,8 @@ def lights(night=False):
     w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; t=w.node_tree; bg=t.nodes['Background']
     g=t.nodes.new('ShaderNodeTexGradient'); c=t.nodes.new('ShaderNodeTexCoord'); mp=t.nodes.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value=(0,math.pi/2,0); rp=t.nodes.new('ShaderNodeValToRGB')
     t.links.new(c.outputs['Generated'],mp.inputs[0]); t.links.new(mp.outputs[0],g.inputs[0]); t.links.new(g.outputs[0],rp.inputs[0]); t.links.new(rp.outputs[0],bg.inputs[0])
-    rp.color_ramp.elements[0].color=(.32,.33,.35,1); rp.color_ramp.elements[1].color=(1,1,1,1); bg.inputs[1].default_value=.55 if not night else .05
-    s=bpy.data.lights.new('soleil','SUN'); s.energy=3.7 if not night else .0; s.angle=math.radians(2.4); s.color=(1,.96,.905); o=bpy.data.objects.new('soleil',s); o.rotation_euler=(-Vector((-34,-24,46))).to_track_quat('-Z','Y').to_euler(); col.objects.link(o)
+    rp.color_ramp.elements[0].color=(.32,.33,.35,1); rp.color_ramp.elements[1].color=(1,1,1,1); bg.inputs[1].default_value=.8 if not night else .05
+    s=bpy.data.lights.new('soleil','SUN'); s.energy=3.1 if not night else .0; s.angle=math.radians(11); s.color=(1,.96,.905); o=bpy.data.objects.new('soleil',s); o.rotation_euler=(-Vector((-34,-24,46))).to_track_quat('-Z','Y').to_euler(); col.objects.link(o)
     # grande fenêtre à gauche : reflets doux sur les carreaux et le métal
     a=bpy.data.lights.new('fenetre','AREA'); a.shape='RECTANGLE'; a.size,a.size_y=60,34; a.energy=21000 if not night else 0; a.color=(.93,.965,1); o=bpy.data.objects.new('fenetre',a); o.location=(-62,34,44); o.rotation_euler=(Vector((0,8,2))-o.location).to_track_quat('-Z','Y').to_euler(); col.objects.link(o)
     if night:

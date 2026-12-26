@@ -8,6 +8,9 @@ data=json.load(open(D+'/logos.json')); ST=data['stations']; MARKS=data['logos']
 for k,p in np.load(D+'/logos.npz').items(): MARKS[k]['p']=p
 PITCH,SIDE=11.8,9.6
 PLOTS=[(-1,0,1.2),(0,0,1.8),(1,0,2.4),(1,-1,4.6),(0,-1,5.2),(-1,-1,5.8),(-.5,-2,8.4),(.5,-2,9)]
+PLAN=os.environ.get('PLAN','accueil')  # accueil : les huit terrasses ; tel : deux par rangée ; seul : une à la fois
+if PLAN=='tel': PLOTS=[(-.5,0,1.2),(.5,0,1.8),(.5,-1,4.4),(-.5,-1,3.8),(-.5,-2,6.6),(.5,-2,7.2),(.5,-3,10.),(-.5,-3,9.4)]
+if PLAN=='seul': PLOTS=[(0,0,1.2)]*8
 ORI=[Vector((x*PITCH,-z*PITCH,h)) for x,z,h in PLOTS]
 O=Vector((0,0,0)); rng=np.random.default_rng(7)
 
@@ -73,7 +76,7 @@ def materials():
     ply=x.math('FRACT',x.math('MULTIPLY',x.math('ADD',z,wob),3.5/.27))
     streak=x.noise(x.coord(scale=(3,3,60)),2.5,4)
     edge=x.mix(x.ramp(ply,[(.0,0),(.06,1),(.46,1),(.52,0)]),x.mix(streak,'#6f4a29','#a4744a'),x.mix(streak,'#c49b69','#e2c092'))
-    tone=x.n('HueSaturation',{'Color':x.mix(x.math('GREATER_THAN',x.math('ABSOLUTE',nz),.7),edge,top),'Value':x.n('MapRange',{0:rnd,3:.9,4:1.08}).outputs[0],'Saturation':.74}).outputs[0]
+    tone=x.n('HueSaturation',{'Color':x.mix(x.math('GREATER_THAN',x.math('ABSOLUTE',nz),.7),edge,top),'Hue':.507,'Value':x.n('MapRange',{0:rnd,3:1.16,4:1.34}).outputs[0],'Saturation':.6}).outputs[0]
     x.set(color=tone,rough=x.n('MapRange',{0:fine,3:.42,4:.68}).outputs[0],normal=x.bump(fine,.12,.01),coat=.06,coatr=.35); MAT['ply']=x.m
     # béton coulé
     x=N('concrete'); c=x.coord(); a=x.noise(c,.9,9,.62); b=x.noise(c,14,5); vo=x.n('TexVoronoi',{'Vector':c,'Scale':5.5}).outputs[0]
@@ -94,7 +97,7 @@ def materials():
     plain('sheet','#f3f2ed',.8)
     x=N('glass').set(color=lin('#f4fbf8'),rough=.015,trans=1.,ior=1.47).shadowless('#e6eeeb'); MAT['glass']=x.m
     x=N('acryl').set(color=lin('#fbfdfd'),rough=.01,trans=1.,ior=1.3).shadowless('#eef3f3'); MAT['acryl']=x.m
-    x=N('water'); c=x.coord(); w=x.noise(c,1.7,4,.5,.6); x.set(color=lin('#9fc4c0'),rough=.02,trans=1.,ior=1.33,normal=x.bump(w,.35,.09)).shadowless('#a9c6c2'); MAT['water']=x.m
+    x=N('water'); c=x.coord(); w=x.noise(c,1.7,4,.5,.6); x.set(color=lin('#b9c1bd'),rough=.02,trans=1.,ior=1.33,normal=x.bump(w,.35,.09)).shadowless('#b7bdb9'); MAT['water']=x.m
     x=N('led').set(color=lin('#0a2b14'),emit=lin('#4dff8a'),es=5.); MAT['led']=x.m
     x=N('ledr').set(color=lin('#2b0a0a'),emit=lin('#ff3a20'),es=6.); MAT['ledr']=x.m
     x=N('floor'); c=x.coord(); x.set(color=x.ramp(x.noise(c,.12,6,.6),[(.3,'#cbccc9'),(.7,'#d3d4d1')]),rough=.9,normal=x.bump(x.noise(c,6,5),.04,.02)); MAT['floor']=x.m
@@ -108,6 +111,7 @@ def image(name,rough=.8,emit=0,gloss=0,alpha=False):
     if alpha: x.set(alpha=t.outputs[1])
     MAT[key]=x.m; return x.m
 def brand(c):
+    c='#211e1b'  # une seule encre pour tous les logos
     k='brand'+c
     if k not in MAT:
         x=plain(k,c,.3,smudge=.05); x.set(coat=.35,coatr=.1)
