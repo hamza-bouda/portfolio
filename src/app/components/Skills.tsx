@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { asset } from '../data';
+import { loadFrame } from '../lib/frames';
 import { calmMotion, useDark } from '../lib/hooks';
 import places from '../maquette/plaques.json';
 import { stations, type Tech } from '../stations';
@@ -36,15 +37,12 @@ export function Skills() {
         for (let i = first + start; i <= Math.min(last, first + 3 * STEPS); i += stride) {
           if (frames[i] !== undefined) continue;
           frames[i] = null;
-          const image = new Image();
-          image.fetchPriority = 'low';
-          image.src = `${folder}m${String(i).padStart(3, '0')}.webp`;
-          image.decode().then(() => { frames[i] = image; shown = -1; wake(); }, () => {});
+          loadFrame(folder, i).then((image) => { frames[i] = image; shown = -1; wake(); }, () => {});
         }
       }
     };
     const nearest = (index: number) => {
-      for (let gap = 0; gap <= STEPS; gap++) {
+      for (let gap = 0; gap <= 4; gap++) {
         const image = frames[index - gap] ?? frames[index + gap];
         if (image) return image;
       }
@@ -53,21 +51,19 @@ export function Skills() {
       handle = 0;
       place = calm || place < 0 ? goal : Math.abs(goal - place) < 0.002 ? goal : place + (goal - place) * 0.2;
       const position = place * STEPS;
-      if (!calm && Math.abs(position - shown) > 0.01) {
-        const image = nearest(Math.floor(position));
+      const image = calm ? undefined : nearest(Math.floor(position));
+      if (image && Math.abs(position - shown) > 0.01) {
         const next = frames[Math.floor(position) + 1];
-        if (image) {
-          pen.globalAlpha = 1;
-          pen.drawImage(image, 0, 0, 720, 720);
-          if (next && position % 1 > 0.02) {
-            pen.globalAlpha = position % 1;
-            pen.drawImage(next, 0, 0, 720, 720);
-          }
-          shown = position;
+        pen.globalAlpha = 1;
+        pen.drawImage(image, 0, 0, 720, 720);
+        if (next && position % 1 > 0.02) {
+          pen.globalAlpha = position % 1;
+          pen.drawImage(next, 0, 0, 720, 720);
         }
+        shown = position;
       }
       setAt(Math.round(place));
-      setStill(calm || Math.abs(place - Math.round(place)) < 0.004);
+      setStill(!image || Math.abs(place - Math.round(place)) < 0.004);
       if (place !== goal) wake();
     };
     const wake = () => { handle ||= requestAnimationFrame(tick); };
