@@ -187,7 +187,7 @@ export function ProjectsSection() {
     <section id="projects" className="border-t border-border/50 py-14 sm:py-20 lg:py-24">
       <div className="container mx-auto px-4">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <Badge variant="outline" className="mb-4">01 — PROJETS</Badge>
+          <Badge variant="outline" className="mb-4">03 — PROJETS</Badge>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <h2 className="mb-4 text-4xl tracking-tight md:text-5xl">Des projets qui relient IA et usage.</h2>

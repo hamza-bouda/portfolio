@@ -12,7 +12,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
-    const sections = ['home', 'projects', 'skills', 'about', 'cv', 'contact'];
+    const sections = ['home', 'about', 'skills', 'projects', 'cv', 'contact'];
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 140;
       const current = sections.find((section) => {
@@ -32,9 +32,9 @@ export default function App() {
       <Header activeSection={activeSection} />
       <main>
         <HeroSection />
-        <ProjectsSection />
-        <TechnologiesSection />
         <AboutSection />
+        <TechnologiesSection />
+        <ProjectsSection />
         <CVSection />
         <ContactSection />
       </main>

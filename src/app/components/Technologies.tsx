@@ -125,7 +125,7 @@ export function TechnologiesSection() {
     <section id="skills" className="border-t border-border/50 bg-secondary/20 py-14 sm:py-20 lg:py-24">
       <div className="container mx-auto px-4">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <Badge variant="outline" className="mb-4">02 — TECHNOLOGIES & COMPÉTENCES</Badge>
+          <Badge variant="outline" className="mb-4">02 — COMPÉTENCES & TECHNOLOGIES</Badge>
           <h2 className="mb-6 max-w-3xl text-4xl tracking-tight md:text-5xl">Une stack courte, pensée pour construire.</h2>
           <p className="max-w-3xl text-lg leading-relaxed text-muted-foreground">Choisissez un outil pour voir où je l’ai utilisé.</p>
         </motion.div>

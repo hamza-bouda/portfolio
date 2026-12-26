@@ -12,9 +12,9 @@ export function Header({ activeSection }: HeaderProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const navItems = [
     { name: 'Accueil', href: '#home' },
-    { name: 'Projets', href: '#projects' },
-    { name: 'Technologies', href: '#skills' },
     { name: 'Expérience', href: '#about' },
+    { name: 'Compétences', href: '#skills' },
+    { name: 'Projets', href: '#projects' },
     { name: 'Parcours', href: '#cv' },
     { name: 'Contact', href: '#contact' },
   ];

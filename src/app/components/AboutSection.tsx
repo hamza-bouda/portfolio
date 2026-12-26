@@ -9,7 +9,7 @@ export function AboutSection() {
     <section id="about" className="border-t border-border/50 py-14 sm:py-20 lg:py-24">
       <div className="container mx-auto px-4">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <Badge variant="outline" className="mb-4">03 — EXPÉRIENCE</Badge>
+          <Badge variant="outline" className="mb-4">01 — EXPÉRIENCE</Badge>
           <h2 className="mb-6 max-w-3xl text-4xl tracking-tight md:text-5xl">Des expériences terrain, de la donnée jusqu’au produit.</h2>
           <p className="max-w-3xl text-lg leading-relaxed text-muted-foreground">
             AI Engineer en formation, en double diplôme entre l’ENSA d’Oujda et l’EILCO à Calais. Je construis des systèmes IA exploitables, tout en mobilisant mes compétences en Data Science, Data Engineering et Business Intelligence.
