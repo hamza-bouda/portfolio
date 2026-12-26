@@ -1,13 +1,14 @@
-import { useEffect, useMemo, useState } from 'react';
-import { ExternalLink, Github } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRight, ExternalLink, Github } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
 import { Card, CardContent } from './ui/card';
+import { ProjectDetail, details } from './ProjectDetail';
 
 type Category = 'all' | 'ai' | 'apps' | 'research';
 
-interface Project {
+export interface Project {
   name: string;
   title: string;
   description: string;
@@ -18,6 +19,7 @@ interface Project {
   stars: number;
   updatedAt: string;
   image: string;
+  alt: string;
   status?: string;
   featured?: boolean;
   isPrivate?: boolean;
@@ -25,7 +27,7 @@ interface Project {
 }
 
 const baseUrl = import.meta.env.BASE_URL;
-const order = ['ask_your_data', 'SwipeWear', 'tucker-fusion-s2s3', 'agent-data-ml', 'ai-command-center', 'roadwise', 'roadwise-manager', 'TimeSeries'];
+const order = ['ai-command-center', 'ask_your_data', 'SwipeWear', 'tucker-fusion-s2s3', 'agent-data-ml', 'roadwise', 'roadwise-manager', 'TimeSeries'];
 const categoryLabels: Record<Category, string> = { all: 'Tous', ai: 'IA & Data', apps: 'Applications', research: 'Recherche' };
 
 const projectCopy: Record<string, Omit<Project, 'name' | 'githubUrl' | 'language' | 'stars' | 'updatedAt'>> = {
@@ -34,15 +36,17 @@ const projectCopy: Record<string, Omit<Project, 'name' | 'githubUrl' | 'language
     description: 'BI conversationnelle : questions en langage naturel, SQL sécurisé, visualisations ECharts et orchestration LangGraph.',
     technologies: ['FastAPI', 'React 19', 'LangGraph', 'SQLGlot', 'ECharts'],
     category: 'ai',
-    image: baseUrl + 'projects/ask-your-data.webp',
+    image: baseUrl + 'captures/ask-your-data.webp',
+    alt: 'Un graphique en barres du chiffre d’affaires par pays, dans Ask Your Data',
     featured: true,
   },
   SwipeWear: {
     title: 'SwipeWear',
-    description: 'Projet en cours : application mobile de découverte de mode seconde main par swipe, avec analyse visuelle, recherche vectorielle et recommandations personnalisées.',
+    description: 'Application mobile de découverte de mode seconde main par swipe, avec analyse visuelle, recherche vectorielle et recommandations personnalisées.',
     technologies: ['Flutter', 'FashionSigLIP', 'pgvector', 'Docker'],
     category: 'ai',
-    image: baseUrl + 'projects/swipewear.webp',
+    image: baseUrl + 'captures/swipewear.webp',
+    alt: 'Trois écrans de SwipeWear : le swipe, la sélection du jour et les pièces gardées',
     status: 'En cours',
     featured: true,
   },
@@ -51,7 +55,8 @@ const projectCopy: Record<string, Omit<Project, 'name' | 'githubUrl' | 'language
     description: 'Recherche sur la super-résolution d’images satellitaires par fusion Sentinel-2 / Sentinel-3 et décomposition de Tucker parcimonieuse.',
     technologies: ['PyTorch', 'TensorLy', 'Sentinel-2/3', 'Auto-supervisé'],
     category: 'research',
-    image: baseUrl + 'projects/tucker-fusion-s2s3.webp',
+    image: baseUrl + 'captures/tucker.webp',
+    alt: 'Le port de Calais vu par Sentinel-3, en gros carrés, puis par Sentinel-2, net',
     featured: true,
     isPrivate: true,
     privateLabel: 'Recherche en laboratoire',
@@ -61,35 +66,42 @@ const projectCopy: Record<string, Omit<Project, 'name' | 'githubUrl' | 'language
     description: 'Agent qui mène l’analyse d’un fichier CSV de bout en bout : nettoyage validé par l’utilisateur, modèles, rapport vérifié par le code.',
     technologies: ['LangGraph', 'FastAPI', 'LLM'],
     category: 'ai',
-    image: baseUrl + 'projects/assistant-donnees.svg',
+    image: baseUrl + 'captures/assistant-donnees.webp',
+    alt: 'La comparaison de plusieurs méthodes de prédiction dans Assistant Données',
   },
   'ai-command-center': {
     title: 'AI Command Center',
-    description: 'Application desktop Windows pour piloter Claude Code et OpenAI Codex depuis une seule interface : workflows, multi-agents et extensions MCP.',
-    technologies: ['TypeScript', 'MCP', 'Multi-agents'],
-    category: 'apps',
-    image: baseUrl + 'projects/ai-command-center.svg',
+    description: 'Plusieurs agents IA (Claude et Codex) collaborent sur un même objectif : un orchestrateur planifie, les agents exécutent en parallèle et une personne valide.',
+    technologies: ['Agents IA', 'MCP', 'React', 'Electron'],
+    category: 'ai',
+    featured: true,
+    status: 'En cours',
+    image: baseUrl + 'captures/ai-command-center.webp',
+    alt: 'Un workflow : un orchestrateur lance un architecte, un développeur et un testeur',
   },
   roadwise: {
     title: 'RoadWise',
     description: 'Plateforme de signalement des défauts routiers avec backend Spring Boot, dashboard React et application mobile Flutter.',
     technologies: ['Spring Boot', 'React', 'Flutter', 'Firebase'],
     category: 'apps',
-    image: baseUrl + 'projects/roadwise.webp',
+    image: baseUrl + 'captures/roadwise.webp',
+    alt: 'Un nid-de-poule encadré par le modèle de détection de RoadWise',
   },
   'roadwise-manager': {
     title: 'RoadWise Manager',
     description: 'Dashboard desktop pour piloter les signalements, les interventions et les équipes terrain autour de la maintenance routière.',
     technologies: ['TypeScript', 'React', 'Electron', 'Tailwind'],
     category: 'apps',
-    image: baseUrl + 'projects/roadwise-manager.webp',
+    image: baseUrl + 'captures/roadwise-manager.webp',
+    alt: 'Le tableau de bord de RoadWise Manager : signalements, statuts et gravité',
   },
   TimeSeries: {
     title: 'Financial Time Series',
     description: 'Prévision du cours BTC/USDT (données Binance) : analyse exploratoire, tests de stationnarité et modèle ARIMA validé en walk-forward.',
     technologies: ['Pandas', 'statsmodels', 'ARIMA'],
     category: 'ai',
-    image: baseUrl + 'projects/timeseries.webp',
+    image: baseUrl + 'captures/timeseries.webp',
+    alt: 'La prévision ARIMA et le cours réel du BTC sur les deux derniers mois',
   },
 };
 
@@ -115,10 +127,40 @@ function toProject(repo: any): Project | null {
   };
 }
 
+/** Le projet ouvert est dans l'adresse (#projet-SwipeWear) : le lien se partage et le bouton retour ferme la fiche. */
+function useProjectHash() {
+  const read = () => {
+    const name = decodeURIComponent(window.location.hash).replace('#projet-', '');
+    return details[name] ? name : null;
+  };
+  const [current, setCurrent] = useState<string | null>(read);
+  const opened = useRef(false);
+  useEffect(() => {
+    const update = () => setCurrent(read());
+    window.addEventListener('hashchange', update);
+    return () => window.removeEventListener('hashchange', update);
+  }, []);
+  const open = (name: string) => {
+    opened.current = true;
+    window.location.hash = 'projet-' + name;
+  };
+  const close = () => {
+    if (!read()) return;
+    if (opened.current) window.history.back();
+    else {
+      window.history.replaceState(null, '', window.location.pathname);
+      setCurrent(null);
+    }
+    opened.current = false;
+  };
+  return { current, open, close };
+}
+
 export function ProjectsSection() {
   const [projects, setProjects] = useState<Project[]>(fallback);
   const [activeCategory, setActiveCategory] = useState<Category>('all');
   const [showAllProjects, setShowAllProjects] = useState(false);
+  const { current, open, close } = useProjectHash();
 
   useEffect(() => {
     fetch('https://api.github.com/users/hamza-bouda/repos?per_page=100&sort=updated')
@@ -142,7 +184,7 @@ export function ProjectsSection() {
     : filteredProjects;
 
   return (
-    <section id="projects" className="border-t border-border/50 py-20 lg:py-24">
+    <section id="projects" className="border-t border-border/50 py-14 sm:py-20 lg:py-24">
       <div className="container mx-auto px-4">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
           <Badge variant="outline" className="mb-4">01 — PROJETS</Badge>
@@ -150,12 +192,8 @@ export function ProjectsSection() {
             <div>
               <h2 className="mb-4 text-4xl tracking-tight md:text-5xl">Des projets qui relient IA et usage.</h2>
               <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
-                Trois projets clés — BI conversationnelle, mode seconde main et recherche satellite — suivis d’une sélection d’applications data.
+                Des agents IA, de la BI conversationnelle, de la mode seconde main et de la recherche, suivis d’une sélection d’applications data.
               </p>
-            </div>
-            <div className="flex flex-wrap gap-2 text-sm">
-              <span className="rounded-full border px-3 py-1.5">{order.length} projets sélectionnés</span>
-              <span className="rounded-full border px-3 py-1.5">3 stages</span>
             </div>
           </div>
         </motion.div>
@@ -168,32 +206,34 @@ export function ProjectsSection() {
           ))}
         </div>
 
-        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
           {visibleProjects.map((project, index) => (
             <motion.div key={project.name} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.05 }}>
-              <Card className={`group h-full overflow-hidden transition-transform duration-300 hover:-translate-y-1 ${project.featured ? 'ring-1 ring-primary/20' : ''}`}>
-                <div className="relative h-40 overflow-hidden bg-muted">
-                  <img src={project.image} alt={`Illustration du projet ${project.title}`} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  {project.featured && <Badge className="absolute left-4 top-4 border-white/20 bg-black/45 text-white">Projet clé</Badge>}
-                  <div className="absolute inset-x-5 bottom-4 flex items-end justify-between gap-3">
-                    <div>
-                      <span className="text-xs uppercase tracking-[0.18em] text-white/75">{categoryLabels[project.category]}</span>
-                      <h3 className="mt-1 text-2xl text-white drop-shadow-md">{project.title}</h3>
-                    </div>
-                    {project.status && <Badge className="border-green-300/30 bg-green-500/80 text-white">{project.status}</Badge>}
-                  </div>
+              <Card className={`group h-full gap-0 overflow-hidden transition-transform duration-300 hover:-translate-y-1 ${project.featured ? 'ring-1 ring-primary/20' : ''}`}>
+                <div className="h-52 overflow-hidden border-b bg-gradient-to-br from-primary/15 via-muted to-muted px-5 pt-5 sm:h-64 sm:px-7 sm:pt-7">
+                  <img src={project.image} alt={project.alt} width={1200} height={660} loading="lazy" className="h-full w-full rounded-t-lg border border-b-0 object-cover object-left-top shadow-xl transition-transform duration-500 group-hover:scale-[1.02]" />
                 </div>
-                <CardContent className="flex min-h-[260px] flex-col p-6">
+                <CardContent className="flex flex-1 flex-col p-6">
+                  <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                    {project.featured && <Badge>Projet clé</Badge>}
+                    {project.status && <Badge variant="outline"><span className="h-1.5 w-1.5 rounded-full bg-green-500" />{project.status}</Badge>}
+                    <span className="uppercase tracking-[0.18em]">{categoryLabels[project.category]}</span>
+                  </div>
+                  <h3 className="mb-2 text-2xl">{project.title}</h3>
                   <p className="flex-1 leading-relaxed text-muted-foreground">{project.description}</p>
                   <div className="mt-5 flex flex-wrap gap-2">
                     <Badge variant="outline">{project.language}</Badge>
                     {project.technologies.filter((technology) => technology !== project.language).map((technology) => <Badge key={technology} variant="secondary">{technology}</Badge>)}
                   </div>
-                  <div className="mt-6 flex items-center justify-between gap-3 border-t pt-4 text-xs text-muted-foreground">
-                    <span>Mis à jour {new Date(project.updatedAt).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' })}</span>
+                  <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-3 border-t pt-4 text-xs text-muted-foreground">
+                    {details[project.name] && (
+                      <Button size="sm" onClick={() => open(project.name)} aria-label={`Voir le projet ${project.title}`}>
+                        Voir le projet <ArrowRight className="ml-1 h-4 w-4" />
+                      </Button>
+                    )}
+                    <span className={details[project.name] ? 'order-last ml-auto' : 'mr-auto'}>Mis à jour {new Date(project.updatedAt).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' })}</span>
                     {project.isPrivate ? (
-                      <span className="text-right text-primary">{project.privateLabel ?? 'Projet privé · en cours'}</span>
+                      <span className="px-2 text-primary">{project.privateLabel ?? 'Projet privé · en cours'}</span>
                     ) : (
                       <Button asChild variant="ghost" size="sm" className="group/btn">
                         <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
@@ -221,6 +261,7 @@ export function ProjectsSection() {
           </Button>
         </div>
       </div>
+      <ProjectDetail project={projects.find((project) => project.name === current)} onClose={close} />
     </section>
   );
 }

@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { ArrowRight, BriefcaseBusiness, Download, FolderKanban, Mail, MapPin, Sparkles } from 'lucide-react';
+import { ArrowRight, BookOpen, BriefcaseBusiness, Download, FolderKanban, Mail, MapPin, Sparkles } from 'lucide-react';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 
@@ -15,8 +15,8 @@ export function HeroSection() {
       <div className="container relative z-10 mx-auto px-4 py-12 lg:py-16">
         <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
           <motion.div initial={{ opacity: 0, x: -35 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }}>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-muted/60 px-4 py-2 text-sm text-muted-foreground">
-              <span className="h-2 w-2 rounded-full bg-green-500" />
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-muted/60 px-3 py-2 text-xs text-muted-foreground sm:px-4 sm:text-sm sm:text-muted-foreground">
+              <span className="h-2 w-2 rounded-full shrink-0 bg-green-500" />
               Disponible début mars 2027 — stage PFE de 6 mois
             </div>
 
@@ -27,7 +27,7 @@ export function HeroSection() {
               className="mb-5 text-5xl leading-tight tracking-tight md:text-6xl lg:text-7xl"
             >
               Bonjour, je suis{' '}
-              <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Hamza BOUDA</span>
+              <span className="bg-gradient-to-r from-primary to-muted-foreground bg-clip-text text-transparent">Hamza BOUDA</span>
             </motion.h1>
 
             <motion.h2
@@ -46,12 +46,12 @@ export function HeroSection() {
               className="mb-8 max-w-2xl text-lg leading-relaxed text-muted-foreground"
             >
               Je conçois et déploie des systèmes d’<strong className="text-foreground">AI Engineering</strong> :{' '}
-              <strong className="text-foreground">LLM / RAG</strong>, <strong className="text-foreground">Computer Vision</strong> et{' '}
+              <strong className="text-foreground">agents IA</strong>, <strong className="text-foreground">LLM / RAG</strong>, <strong className="text-foreground">Computer Vision</strong> et{' '}
               <strong className="text-foreground">Machine Learning</strong>. Ma polyvalence couvre aussi la Data Science, la Data Engineering et la BI.
             </motion.p>
 
             <div className="mb-9 flex flex-wrap gap-3">
-              {['AI Engineering', 'LLM / RAG', 'Computer Vision'].map((skill) => (
+              {['Agents IA', 'LLM / RAG', 'Computer Vision', 'Data & automatisation'].map((skill) => (
                 <Badge key={skill} variant="secondary" className="px-3 py-1.5">{skill}</Badge>
               ))}
             </div>
@@ -75,6 +75,7 @@ export function HeroSection() {
             <div className="flex flex-wrap gap-x-7 gap-y-3 text-sm text-muted-foreground">
               <span className="inline-flex items-center gap-2"><BriefcaseBusiness className="h-4 w-4 text-primary" /> 3 stages</span>
               <span className="inline-flex items-center gap-2"><FolderKanban className="h-4 w-4 text-primary" /> 8 projets sélectionnés</span>
+              <a href="#publication" className="inline-flex items-center gap-2 underline underline-offset-4 hover:text-foreground"><BookOpen className="h-4 w-4 text-primary" /> Coauteur d’une publication Springer</a>
               <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" /> Calais, France</span>
             </div>
           </motion.div>

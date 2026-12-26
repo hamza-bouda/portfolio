@@ -13,7 +13,7 @@ export function ContactSection() {
   ];
 
   return (
-    <section id="contact" className="border-t border-border/50 py-24">
+    <section id="contact" className="border-t border-border/50 py-14 sm:py-20 lg:py-24">
       <div className="container mx-auto px-4">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mx-auto max-w-4xl text-center">
           <Badge variant="outline" className="mb-4">04 — CONTACT</Badge>
@@ -26,17 +26,19 @@ export function ContactSection() {
           </Button>
         </motion.div>
 
-        <div className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto grid max-w-5xl gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {contacts.map((contact) => {
             const Icon = contact.icon;
             const external = contact.href.startsWith('http');
             return (
               <a key={contact.label} href={contact.href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
                 <Card className="h-full transition-transform duration-300 hover:-translate-y-1">
-                  <CardContent className="p-5">
-                    <Icon className="mb-5 h-6 w-6 text-primary" />
-                    <div className="text-sm text-muted-foreground">{contact.label}</div>
-                    <div className="mt-1 break-words text-sm">{contact.value}</div>
+                  <CardContent className="flex items-center gap-4 p-4 sm:block sm:p-5">
+                    <Icon className="h-6 w-6 shrink-0 text-primary sm:mb-5" />
+                    <div className="min-w-0">
+                      <div className="text-sm text-muted-foreground">{contact.label}</div>
+                      <div className="break-words text-sm sm:mt-1">{contact.value}</div>
+                    </div>
                   </CardContent>
                 </Card>
               </a>
