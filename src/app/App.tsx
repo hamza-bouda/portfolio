@@ -1,42 +1,24 @@
-import { useEffect, useState } from 'react';
+import { Contact } from './components/Contact';
 import { Header } from './components/Header';
-import { HeroSection } from './components/HeroSection';
-import { AboutSection } from './components/AboutSection';
-import { ProjectsSection } from './components/ProjectsSection';
-import { CVSection } from './components/CVSection';
-import { ContactSection } from './components/ContactSection';
-import { Footer } from './components/Footer';
+import { Hero } from './components/Hero';
+import { Intro } from './components/Intro';
+import { Path } from './components/Path';
+import { Projects } from './components/Projects';
+import { Skills } from './components/Skills';
 
 export default function App() {
-  const [activeSection, setActiveSection] = useState('home');
-
-  useEffect(() => {
-    const sections = ['home', 'about', 'projects', 'cv', 'contact'];
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 140;
-      const current = sections.find((section) => {
-        const element = document.getElementById(section);
-        return element && scrollPosition >= element.offsetTop && scrollPosition < element.offsetTop + element.offsetHeight;
-      });
-      if (current) setActiveSection(current);
-    };
-
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Header activeSection={activeSection} />
+    <>
+      <a className="skip" href="#projets">Aller aux projets</a>
+      <Header />
       <main>
-        <HeroSection />
-        <ProjectsSection />
-        <AboutSection />
-        <CVSection />
-        <ContactSection />
+        <Hero />
+        <Intro />
+        <Projects />
+        <Path />
+        <Skills />
       </main>
-      <Footer />
-    </div>
+      <Contact />
+    </>
   );
 }

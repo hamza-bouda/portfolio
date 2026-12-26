@@ -1,96 +1,59 @@
-import { motion } from 'motion/react';
-import { Menu, X } from 'lucide-react';
-import { useState } from 'react';
-import { Button } from './ui/button';
-import { ThemeToggle } from './ThemeToggle';
+import { useEffect, useState } from 'react';
+import { CV, nav } from '../data';
+import { Moon, Sun } from './Icons';
 
-interface HeaderProps {
-  activeSection: string;
-}
+const systemDark = () => matchMedia('(prefers-color-scheme: dark)').matches;
 
-export function Header({ activeSection }: HeaderProps) {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const navItems = [
-    { name: 'Accueil', href: '#home' },
-    { name: 'Projets', href: '#projects' },
-    { name: 'Expérience', href: '#about' },
-    { name: 'Parcours', href: '#cv' },
-    { name: 'Contact', href: '#contact' },
-  ];
+export function Header() {
+  const [active, setActive] = useState('');
+  const [solid, setSolid] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [dark, setDark] = useState(() => (document.documentElement.dataset.theme ?? (systemDark() ? 'dark' : 'light')) === 'dark');
 
-  const scrollToSection = (href: string) => {
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
-    setIsMobileMenuOpen(false);
+  useEffect(() => {
+    const onScroll = () => {
+      setSolid(scrollY > innerHeight * 0.55);
+      const current = nav.filter(({ id }) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) < innerHeight * 0.4).pop();
+      setActive(current?.id ?? '');
+    };
+    onScroll();
+    addEventListener('scroll', onScroll, { passive: true });
+    return () => removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && setOpen(false);
+    document.body.style.overflow = 'hidden';
+    addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const toggleTheme = () => {
+    const next = dark ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    setDark(!dark);
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      /* stockage indisponible : le choix vaut pour cette visite */
+    }
   };
 
   return (
-    <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6 }}
-      className="fixed inset-x-0 top-0 z-50 border-b border-border/50 bg-background/90 backdrop-blur-xl"
-    >
-      <div className="container mx-auto px-4 py-3 md:py-4">
-        <div className="flex items-center justify-between">
-          <button onClick={() => scrollToSection('#home')} className="flex items-center gap-3 text-left" aria-label="Retour à l'accueil">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent text-lg font-semibold text-primary-foreground shadow-lg">
-              HB
-            </span>
-            <span className="hidden sm:block">
-              <span className="block text-lg tracking-tight">Hamza BOUDA</span>
-              <span className="block text-xs text-muted-foreground">AI Engineering · Data</span>
-            </span>
-          </button>
-
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Navigation principale">
-            {navItems.map((item) => (
-              <Button
-                key={item.href}
-                variant="ghost"
-                onClick={() => scrollToSection(item.href)}
-                className={activeSection === item.href.slice(1) ? 'bg-primary/10 text-primary' : 'text-muted-foreground'}
-              >
-                {item.name}
-              </Button>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-3">
-            <ThemeToggle />
-            <Button
-              variant="ghost"
-              size="sm"
-              className="h-9 w-9 rounded-full md:hidden"
-              onClick={() => setIsMobileMenuOpen((open) => !open)}
-              aria-label="Ouvrir le menu"
-            >
-              {isMobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </Button>
-          </div>
-        </div>
-
-        {isMobileMenuOpen && (
-          <motion.nav
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            className="border-t border-border/50 pt-3 md:hidden"
-            aria-label="Navigation mobile"
-          >
-            <div className="flex flex-col gap-1">
-              {navItems.map((item) => (
-                <Button
-                  key={item.href}
-                  variant="ghost"
-                  onClick={() => scrollToSection(item.href)}
-                  className={activeSection === item.href.slice(1) ? 'justify-start bg-primary/10 text-primary' : 'justify-start text-muted-foreground'}
-                >
-                  {item.name}
-                </Button>
-              ))}
-            </div>
-          </motion.nav>
-        )}
-      </div>
-    </motion.header>
+    <header className="top" data-solid={solid || open} data-open={open}>
+      <a className="brand" href="#accueil" onClick={() => setOpen(false)}>Hamza Bouda</a>
+      <nav id="menu" aria-label="Navigation principale">
+        {nav.map(({ id, label }) => (
+          <a key={id} href={'#' + id} aria-current={active === id ? 'true' : undefined} onClick={() => setOpen(false)}>{label}</a>
+        ))}
+        <a className="btn small" href={CV} target="_blank" rel="noopener">CV</a>
+      </nav>
+      <button className="icon" onClick={toggleTheme} aria-label={dark ? 'Passer au thème clair' : 'Passer au thème sombre'}>{dark ? <Sun /> : <Moon />}</button>
+      <button className="burger" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? 'Fermer' : 'Menu'}</button>
+    </header>
   );
 }
