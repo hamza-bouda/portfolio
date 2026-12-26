@@ -1,8 +1,6 @@
 Police : [Mona Sans](https://github.com/github/mona-sans), licence SIL Open Font License 1.1.
 
-Images satellites : contiennent des données Copernicus Sentinel-2 et Sentinel-3 modifiées (2023, 2024), traitées par l'ESA. Couleurs ajustées pour l'affichage.
-- Calais : Sentinel-3A OLCI (300 m) et Sentinel-2 (10 m), le 7 septembre 2023.
-- Marais audomarois : Sentinel-2, le 7 septembre 2023 et le 10 janvier 2024. L'eau nouvelle, en bleu, est calculée avec l'indice MNDWI pour ce site.
+Images satellites du port de Calais : contiennent des données Copernicus Sentinel-3A OLCI (300 m) et Sentinel-2 (10 m) modifiées, du 7 septembre 2023, traitées par l'ESA. Couleurs ajustées pour l'affichage.
 
 Route : [« Gurt Pothole »](https://www.flickr.com/photos/x1brett/8465007686) de Brett Jordan, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), recadrée. Détection faite par le modèle de RoadWise (YOLOv10n, confiance 0,90).
 

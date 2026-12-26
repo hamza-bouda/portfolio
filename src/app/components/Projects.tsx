@@ -3,9 +3,9 @@ import { GITHUB, otherProjects, reel } from '../data';
 import { Stack } from '../lib/match';
 import { Arrow } from './Icons';
 
-interface ProjectProps { id: string; tone: string; name: string; title: string; when: string; repo: string; stack: string[]; media: ReactNode; children: ReactNode }
+interface ProjectProps { id: string; tone: string; name: string; title: string; when: string; repo: string; stack: string[]; flow: string[]; media: ReactNode; children: ReactNode }
 
-function Project({ id, tone, name, title, when, repo, stack, media, children }: ProjectProps) {
+function Project({ id, tone, name, title, when, repo, stack, flow, media, children }: ProjectProps) {
   return (
     <article id={id} className={`case ${tone}`}>
       <header>
@@ -16,6 +16,7 @@ function Project({ id, tone, name, title, when, repo, stack, media, children }: 
       <div className="media">{media}</div>
       <div className="body">
         {children}
+        <ol className="steps" aria-label="Étapes">{flow.map((name) => <li key={name}>{name}</li>)}</ol>
         <Stack items={stack} />
         <a className="btn ghost" href={`${GITHUB}/${repo}`} target="_blank" rel="noopener">Voir le code <Arrow /></a>
       </div>
@@ -40,6 +41,7 @@ export function Projects() {
         id="ai-command-center" tone="sand" name="AI Command Center"
         title="Faire travailler plusieurs agents IA ensemble"
         when="En cours depuis novembre 2026" repo="ai-command-center"
+        flow={['Votre objectif', 'Un orchestrateur le découpe', 'Les agents travaillent en parallèle', 'Une personne valide']}
         stack={['Agents IA', 'MCP', 'Claude, Codex', 'TypeScript', 'React', 'Electron']}
         media={
           <figure className="shot">
@@ -59,6 +61,7 @@ export function Projects() {
         id="ask-your-data" tone="navy" name="Ask Your Data"
         title="Poser une question à une base de données, en français"
         when="Août 2026" repo="ask_your_data"
+        flow={['Une question en français', 'Le RAG trouve les bonnes tables', 'Le LLM écrit la requête SQL', 'La requête est contrôlée, puis exécutée', 'Un texte et un graphique']}
         stack={['LangGraph', 'LangChain', 'RAG', 'SQL', 'PostgreSQL', 'ECharts', 'FastAPI', 'React', 'Docker']}
         media={
           <figure className="shot">
@@ -72,13 +75,14 @@ export function Projects() {
         }
       >
         <p>Un assistant de BI qui traduit une question en SQL, l’exécute et répond avec un texte et un graphique.</p>
-        <p>Un pipeline RAG trouve les bonnes tables, chaque requête est contrôlée avant d’atteindre la base, et plus de 130 tests automatisés vérifient l’ensemble.</p>
+        <p>Plus de 130 tests automatisés vérifient l’ensemble.</p>
       </Project>
 
       <Project
         id="swipewear" tone="mint" name="SwipeWear"
         title="Trouver des vêtements de seconde main par swipe"
         when="En cours" repo="SwipeWear"
+        flow={['La photo d’un article', 'FashionSigLIP en fait un vecteur', 'pgvector cherche les plus proches', 'Les swipes affinent le classement']}
         stack={['Embeddings', 'pgvector', 'PostgreSQL', 'FastAPI', 'Flutter', 'Docker']}
         media={
           <>
@@ -95,7 +99,6 @@ export function Projects() {
         }
       >
         <p>Une application mobile pour découvrir la mode de seconde main. Chaque geste affine un profil, qui classe les articles suivants par ressemblance visuelle et par goût.</p>
-        <p>La ressemblance vient de FashionSigLIP, qui transforme chaque photo en vecteur, et d’une recherche dans pgvector.</p>
       </Project>
 
       <div id="autres-projets" className="others">

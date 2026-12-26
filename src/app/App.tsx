@@ -4,22 +4,22 @@ import { Education } from './components/Education';
 import { Experience } from './components/Experience';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { Offer } from './components/Offer';
 import { Projects } from './components/Projects';
 import { Skills } from './components/Skills';
-import { Works } from './components/Works';
 import { Matches } from './lib/match';
 
 export default function App() {
   const [matches, setMatches] = useState<string[]>([]);
   return (
     <Matches.Provider value={useMemo(() => new Set(matches), [matches])}>
-      <a className="skip" href="#travaux">Aller aux travaux</a>
+      <a className="skip" href="#experiences">Aller aux expériences</a>
       <Header />
       <main>
         <Hero />
-        <Works matches={matches} onMatches={setMatches} />
         <Experience />
         <Projects />
+        <Offer onMatches={setMatches} />
         <Skills />
         <Education />
       </main>

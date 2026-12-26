@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CV, EMAIL, GITHUB, LINKEDIN, PHONE, reel } from '../data';
+import { CV, EMAIL, GITHUB, LINKEDIN, PHONE } from '../data';
 import { Arrow, Check, Copy, Down } from './Icons';
 
 export function Contact() {
@@ -16,7 +16,6 @@ export function Contact() {
 
   return (
     <footer id="contact" className="contact">
-      <img src={reel('mer')} width={1800} height={900} loading="lazy" alt="" />
       <div className="sheet">
         <h2>Contact</h2>
         <p>Je cherche un stage PFE de 6 mois à partir de début mars 2027, en IA, data science, data engineering ou BI.</p>
@@ -33,7 +32,7 @@ export function Contact() {
       </div>
       <div className="credits">
         <p>© {new Date().getFullYear()} Hamza Bouda</p>
-        <p>Images : contient des données Copernicus Sentinel-2 et Sentinel-3 modifiées (2023, 2024). Route : <a href="https://www.flickr.com/photos/x1brett/8465007686" target="_blank" rel="noopener">« Gurt Pothole » de Brett Jordan</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, recadrée. Vêtements : <a href="https://github.com/alexeygrigorev/clothing-dataset" target="_blank" rel="noopener">Clothing dataset</a>, domaine public. Les captures viennent de mes applications.</p>
+        <p>Images satellites : contient des données Copernicus Sentinel-2 et Sentinel-3 modifiées (2023). Route : <a href="https://www.flickr.com/photos/x1brett/8465007686" target="_blank" rel="noopener">« Gurt Pothole » de Brett Jordan</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, recadrée. Vêtements : <a href="https://github.com/alexeygrigorev/clothing-dataset" target="_blank" rel="noopener">Clothing dataset</a>, domaine public. Les captures viennent de mes applications.</p>
       </div>
     </footer>
   );

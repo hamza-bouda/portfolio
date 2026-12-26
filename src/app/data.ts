@@ -10,9 +10,9 @@ export const LINKEDIN = 'https://www.linkedin.com/in/hamza-bouda';
 export const DOI = 'https://doi.org/10.1007/978-3-032-18897-7_13';
 
 export const nav = [
-  { id: 'travaux', label: 'Travaux' },
   { id: 'experiences', label: 'Expériences' },
   { id: 'projets', label: 'Projets' },
+  { id: 'offre', label: 'Votre offre' },
   { id: 'competences', label: 'Compétences' },
   { id: 'formation', label: 'Formation' },
   { id: 'contact', label: 'Contact' },
