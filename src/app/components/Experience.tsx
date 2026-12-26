@@ -43,7 +43,7 @@ export function Experience() {
       >
         <li>Super-résolution par fusion Sentinel-2 / Sentinel-3 : décomposition de Tucker à cœur parcimonieux et deep learning.</li>
         <li>Portage de MATLAB vers PyTorch, comparaison de solveurs et de modèles NL-JTAE avec un protocole auto-supervisé, sur GPU (cluster Ritchie).</li>
-        <li>Benchmark sur 20 scènes : erreur ERGAS réduite de 8 % par rapport à une méthode fondée sur la décomposition CP.</li>
+        <li>Benchmark sur 20 scènes : erreur ERGAS réduite de 8 % par rapport à une méthode fondée sur la décomposition CP.</li>
       </Job>
 
       <Job
@@ -63,7 +63,7 @@ export function Experience() {
         }
       >
         <li>Pipelines ETL Talend et PostgreSQL pour préparer les mesures des stations du Pas-de-Calais.</li>
-        <li>Prévision du niveau des rivières à 5 heures avec LSTM, RNN et XGBoost : erreur moyenne (MAE) réduite de 10 % face à la persistance.</li>
+        <li>Prévision du niveau des rivières à 5 heures avec LSTM, RNN et XGBoost : erreur moyenne (MAE) réduite de 10 % face à la persistance.</li>
         <li>Restitution des prévisions par une API Flask.</li>
       </Job>
 
@@ -75,13 +75,13 @@ export function Experience() {
         stack={['YOLOv8', 'Faster R-CNN, SSD', 'PyTorch', 'Flask', 'Flutter']}
         media={
           <figure>
-            <div className="detect"><img src={reel('route')} width={640} height={640} loading="lazy" alt="Une route de campagne avec un nid-de-poule plein d’eau, encadré par le détecteur." /><span>Nid-de-poule, 90 %</span></div>
+            <div className="detect"><img src={reel('route')} width={640} height={640} loading="lazy" alt="Une route de campagne avec un nid-de-poule plein d’eau, encadré par le détecteur." /><span>Nid-de-poule, 90 %</span></div>
             <figcaption>Détection faite par le modèle embarqué dans RoadWise, mon application de signalement des routes abîmées. Photo de Brett Jordan.</figcaption>
           </figure>
         }
       >
-        <li>SmartRoute+ : détection de 7 types de dégradations routières sur plus de 3 000 images.</li>
-        <li>Comparaison de YOLOv8, Faster R-CNN et SSD. YOLO retenu, avec plus de 87 % de détections correctes sur le jeu de test.</li>
+        <li>SmartRoute+ : détection de 7 types de dégradations routières sur plus de 3 000 images.</li>
+        <li>Comparaison de YOLOv8, Faster R-CNN et SSD. YOLO retenu, avec plus de 87 % de détections correctes sur le jeu de test.</li>
         <li>Intégration dans une API Flask et une application Flutter avec cartographie des dégradations.</li>
         <li>Résultats publiés dans <a href={DOI} target="_blank" rel="noopener">un chapitre chez Springer <Arrow /></a></li>
       </Job>
@@ -93,7 +93,7 @@ export function Experience() {
         when="Taourirt, août et septembre 2024"
         stack={['Power BI, DAX', 'SQL', 'Python', 'Django', 'Pandas']}
       >
-        <li>Structuration de plus de 10 000 enregistrements et automatisation du reporting en Python et SQL.</li>
+        <li>Structuration de plus de 10 000 enregistrements et automatisation du reporting en Python et SQL.</li>
         <li>5 tableaux de bord Power BI, autour de plus de 15 indicateurs : volumes reçus, répartition par service, délais de traitement.</li>
         <li>Application Django d’archivage des courriers.</li>
       </Job>
