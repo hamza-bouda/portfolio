@@ -4,5 +4,3 @@ dist/
 .env
 .env.*
 !.env.example
-maquette/rendus/
-__pycache__/
