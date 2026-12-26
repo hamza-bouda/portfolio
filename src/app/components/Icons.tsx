@@ -8,6 +8,7 @@ const Icon = ({ children, ...props }: SVGProps<SVGSVGElement>) => (
 
 export const Arrow = () => <Icon><path d="M7 17 17 7M9 7h8v8" /></Icon>;
 export const Down = () => <Icon><path d="M12 4v12m-5-5 5 5 5-5M5 20h14" /></Icon>;
+export const Go = () => <Icon><path d="M12 4v15m-6-6 6 6 6-6" /></Icon>;
 export const Check = () => <Icon><path d="m5 12.5 4.5 4.5L19 7.5" /></Icon>;
 export const Cross = () => <Icon><path d="M6 6l12 12M18 6 6 18" /></Icon>;
 export const Heart = () => <Icon><path d="M12 20S4 15.2 4 9.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.400C20 15.2 12 20 12 20Z" fill="currentColor" stroke="none" /></Icon>;

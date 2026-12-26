@@ -1,7 +1,7 @@
 import type {} from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './app/App.tsx';
-import '@fontsource-variable/geologica/shrp.css';
+import '@fontsource-variable/archivo/wdth.css';
 import './styles/index.css';
 
 declare module 'react' {

@@ -111,7 +111,7 @@ export function AskDemo() {
         <p className="cap">Posez une question</p>
         <div className="chips">
           {QUESTIONS.map(({ ask }, i) => (
-            <button key={ask} aria-pressed={i === index} onClick={() => choose(i)}>{ask}</button>
+            <button key={ask} aria-pressed={i === index} onClick={() => choose(i)}>{ask.replace(' ?', '\u202f?')}</button>
           ))}
         </div>
         <label className="cap" htmlFor="sql">SQL généré, à modifier pour tester les contrôles</label>

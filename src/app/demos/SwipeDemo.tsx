@@ -132,7 +132,7 @@ export function SwipeDemo() {
             onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
           >
             <Garment item={current.item} />
-            <p><strong>{current.item.name}</strong><span>{current.item.tags.join(' · ')}</span></p>
+            <p><strong>{current.item.name}</strong><span>{current.item.tags.join(', ')}</span></p>
           </div>
         ) : (
           <div className="look end">

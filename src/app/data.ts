@@ -9,17 +9,12 @@ export const LINKEDIN = 'https://www.linkedin.com/in/hamza-bouda';
 export const DOI = 'https://doi.org/10.1007/978-3-032-18897-7_13';
 
 export const nav = [
-  { id: 'projets', label: 'Projets' },
-  { id: 'parcours', label: 'Parcours' },
+  { id: 'profil', label: 'Profil' },
   { id: 'competences', label: 'Compétences' },
+  { id: 'experiences', label: 'Expériences' },
+  { id: 'projets', label: 'Projets' },
+  { id: 'formation', label: 'Formation' },
   { id: 'contact', label: 'Contact' },
-];
-
-export const results = [
-  { value: '−8 %', text: 'd’erreur ERGAS sur la fusion d’images Sentinel-2 et Sentinel-3, face à une méthode CP', href: '#lisic' },
-  { value: '−10 %', text: 'd’erreur moyenne (MAE) sur le niveau des rivières à 5 heures, face à la persistance', href: '#aiafs' },
-  { value: '> 87 %', text: 'de détections correctes sur les dégradations routières, avec YOLO', href: '#equipement' },
-  { value: '130+', text: 'tests automatisés pour fiabiliser Ask Your Data', href: '#ask-your-data' },
 ];
 
 export const otherProjects = [
@@ -52,22 +47,22 @@ export const otherProjects = [
 export const experiences = [
   {
     id: 'lisic',
-    image: 'saintomer',
-    place: 'Saint-Omer et son marais',
+    photo: 'Cinq bandes d’une image Sentinel-2 de Calais, à côté du cœur et des trois facteurs de la décomposition de Tucker.',
+    place: 'Saint-Omer',
     date: 'Juin – sept. 2026',
     title: 'Stage ingénieur R&D, deep learning et images satellitaires',
     company: 'LISIC, Université du Littoral Côte d’Opale',
     points: [
       'Super-résolution par fusion Sentinel-2 / Sentinel-3 : décomposition de Tucker à cœur parcimonieux et deep learning.',
-      'Portage de MATLAB vers PyTorch, comparaison de solveurs et de modèles NL-\u2060JTAE avec un protocole auto-supervisé, sur GPU (cluster Ritchie).',
+      'Portage de MATLAB vers PyTorch, comparaison de solveurs et de modèles NL-⁠JTAE avec un protocole auto-supervisé, sur GPU (cluster Ritchie).',
       'Benchmark sur 20 scènes : erreur ERGAS réduite de 8 % par rapport à une méthode fondée sur la décomposition CP.',
     ],
     stack: ['PyTorch', 'TensorLy', 'MATLAB', 'NumPy'],
   },
   {
     id: 'aiafs',
-    image: 'wateringues',
-    place: 'Les wateringues, Pas-de-Calais',
+    photo: 'Canal d’essai avec sa vanne, ses échelles de niveau et une baie de serveurs.',
+    place: 'Pas-de-Calais',
     date: 'Déc. 2025 – avr. 2026',
     title: 'Porteur de projet, AIAFS (AI Anti-Flood System)',
     company: 'Pépite Hauts-de-France, projet entrepreneurial',
@@ -80,7 +75,7 @@ export const experiences = [
   },
   {
     id: 'equipement',
-    image: 'oujda',
+    photo: 'Tronçon de chaussée abîmée : deux nids-de-poule et une fissure encadrés par le détecteur.',
     place: 'Oujda, Maroc',
     date: 'Juil. – sept. 2025',
     title: 'Stage assistant ingénieur, computer vision et déploiement',
@@ -94,7 +89,7 @@ export const experiences = [
   },
   {
     id: 'interieur',
-    image: 'taourirt',
+    photo: 'Courriers du bureau d’ordre triés par service.',
     place: 'Taourirt, Maroc',
     date: 'Août – sept. 2024',
     title: 'Stage data et informatique décisionnelle',
@@ -132,51 +127,4 @@ export const languages = [
   ['Arabe', 'langue maternelle'],
   ['Français', 'courant'],
   ['Anglais', 'courant professionnel, TOEIC 910/990'],
-];
-
-export const profiles = [
-  {
-    id: 'ia-generative',
-    label: 'IA générative',
-    intro: 'Des agents et des assistants qui s’appuient sur des données réelles, avec des contrôles à chaque étape.',
-    tools: ['LLM', 'RAG', 'Embeddings et recherche vectorielle', 'Agents IA', 'MCP', 'LangGraph', 'LangChain', 'Hugging Face', 'FastAPI'],
-    proofs: [
-      { href: '#ask-your-data', name: 'Ask Your Data', text: 'Text-to-SQL avec RAG sur le schéma et validation de chaque requête' },
-      { href: '#ai-command-center', name: 'AI Command Center', text: 'Orchestration d’agents Claude et Codex, tokens par message divisés par près de 20' },
-      { href: '#autres-projets', name: 'Assistant Données', text: 'Un agent dont chaque chiffre est recalculé par le code' },
-    ],
-  },
-  {
-    id: 'machine-learning',
-    label: 'Machine learning et vision',
-    intro: 'Des modèles comparés à une référence sérieuse, mesurés, puis intégrés dans une application.',
-    tools: ['PyTorch', 'TensorFlow/Keras', 'Scikit-learn', 'XGBoost', 'YOLOv8', 'TensorLy', 'Pandas', 'NumPy', 'Python'],
-    proofs: [
-      { href: '#lisic', name: 'LISIC', text: 'Fusion Sentinel-2/3 : erreur ERGAS réduite de 8 %' },
-      { href: '#equipement', name: 'SmartRoute+', text: 'Plus de 87 % de détections correctes, publication Springer' },
-      { href: '#aiafs', name: 'AIAFS', text: 'Niveau des rivières à 5 heures : MAE réduite de 10 %' },
-    ],
-  },
-  {
-    id: 'data-engineering',
-    label: 'Data engineering',
-    intro: 'Des pipelines qui alimentent des modèles et des API, de la source jusqu’au conteneur.',
-    tools: ['PostgreSQL', 'MySQL', 'PL/SQL', 'Talend', 'Spark', 'Hadoop', 'Data warehousing', 'Docker', 'Git', 'AWS et GCP (fondamentaux)', 'Airflow, Kafka, Databricks (notions)'],
-    proofs: [
-      { href: '#aiafs', name: 'AIAFS', text: 'Pipelines ETL Talend et PostgreSQL sur des mesures de stations' },
-      { href: '#swipewear', name: 'SwipeWear', text: 'Catalogue indexé avec pgvector, services Docker isolés' },
-      { href: '#ask-your-data', name: 'Ask Your Data', text: 'Connexion en lecture seule à PostgreSQL, MySQL et SQLite' },
-    ],
-  },
-  {
-    id: 'bi',
-    label: 'BI et analyse',
-    intro: 'Des indicateurs utiles aux équipes, du nettoyage des données au tableau de bord.',
-    tools: ['Power BI', 'DAX', 'SQL', 'Excel', 'Analyse exploratoire', 'Statistiques', 'Qualité des données', 'R'],
-    proofs: [
-      { href: '#interieur', name: 'Ministère de l’Intérieur', text: '5 tableaux de bord Power BI, plus de 15 indicateurs' },
-      { href: '#ask-your-data', name: 'Ask Your Data', text: 'La BI interrogée en langage naturel' },
-      { href: '#autres-projets', name: 'Financial Time Series', text: 'Analyse exploratoire et prévision d’une série BTC/USDT' },
-    ],
-  },
 ];

@@ -1,20 +1,19 @@
 import { useEffect, useState } from 'react';
 import { CV, nav } from '../data';
+import { useDark } from '../lib/hooks';
 import { Moon, Sun } from './Icons';
-
-const systemDark = () => matchMedia('(prefers-color-scheme: dark)').matches;
 
 export function Header() {
   const [active, setActive] = useState('');
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
-  const [dark, setDark] = useState(() => (document.documentElement.dataset.theme ?? (systemDark() ? 'dark' : 'light')) === 'dark');
+  const dark = useDark();
 
   useEffect(() => {
     const onScroll = () => {
-      setSolid(scrollY > innerHeight * 0.55);
-      const current = nav.filter(({ id }) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) < innerHeight * 0.4).pop();
-      setActive(current?.id ?? '');
+      const top = (id: string) => document.getElementById(id)?.getBoundingClientRect().top ?? Infinity;
+      setSolid(scrollY > 24);
+      setActive(nav.filter(({ id }) => top(id) < innerHeight * 0.5).pop()?.id ?? '');
     };
     onScroll();
     addEventListener('scroll', onScroll, { passive: true });
@@ -35,7 +34,6 @@ export function Header() {
   const toggleTheme = () => {
     const next = dark ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
-    setDark(!dark);
     try {
       localStorage.setItem('theme', next);
     } catch {
@@ -52,7 +50,7 @@ export function Header() {
         ))}
         <a className="btn small" href={CV} target="_blank" rel="noopener">CV</a>
       </nav>
-      <button className="icon" onClick={toggleTheme} aria-label={dark ? 'Passer au thème clair' : 'Passer au thème sombre'}>{dark ? <Sun /> : <Moon />}</button>
+      <button className="icon" onClick={toggleTheme} aria-label={dark ? 'Passer en mode jour' : 'Passer en mode nuit'}>{dark ? <Sun /> : <Moon />}</button>
       <button className="burger" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? 'Fermer' : 'Menu'}</button>
     </header>
   );
