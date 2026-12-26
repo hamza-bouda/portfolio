@@ -1,46 +1,30 @@
-import { asset, CV, EMAIL } from '../data';
-import { useDark } from '../lib/hooks';
-import outlines from '../maquette/accueil.json';
-import { stations } from '../stations';
-
-/** Contour d'une terrasse sur la photo, à partir de ses coins projetés. */
-const hull = (points: number[][]) => {
-  const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-  const turn = (o: number[], a: number[], b: number[]) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
-  const half = (list: number[][]) => {
-    const line: number[][] = [];
-    for (const p of list) {
-      while (line.length > 1 && turn(line[line.length - 2], line[line.length - 1], p) <= 0) line.pop();
-      line.push(p);
-    }
-    return line.slice(0, -1);
-  };
-  return [...half(sorted), ...half(sorted.reverse())].map(([x, y]) => `${x * 1.6},${y}`).join(' ');
-};
+import { asset, CV, DOI, EMAIL } from '../data';
+import { Compare } from './Compare';
 
 export function Hero() {
-  const folder = asset(`maquette/${useDark() ? 'nuit' : 'jour'}/`);
   return (
-    <section id="accueil" className="hero">
-      <div className="frame">
-        <picture>
-          <source media="(max-aspect-ratio: 60/100)" srcSet={folder + 'accueil-m.webp'} width={1000} height={2000} />
-          <img src={folder + 'accueil.webp'} srcSet={`${folder}accueil-s.webp 1440w, ${folder}accueil.webp 2400w`} sizes="max(100vw, 160svh)" width={2400} height={1500} fetchPriority="high" alt="Maquette en bois à huit terrasses, une par domaine de compétence, avec les logos des outils sur des carreaux émaillés." />
-        </picture>
-        <svg viewBox="0 0 160 100" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-          {stations.map(({ id, name }, i) => <a key={id} href={'#' + id} tabIndex={-1}><title>{name}</title><polygon points={hull(outlines[i])} /></a>)}
-        </svg>
-      </div>
-      <div className="pitch">
-        <h1>Hamza Bouda</h1>
+    <section id="accueil" className="hero" aria-labelledby="nom">
+      <h1 id="nom">Hamza Bouda</h1>
+      <div className="intro">
+        <img src={asset('portrait.webp')} width={850} height={900} alt="Portrait de Hamza Bouda" />
         <p className="lead">Élève ingénieur Data & IA</p>
-        <p>Analyse de données, data engineering, machine learning et IA générative.</p>
-        <p><strong>Je cherche un stage PFE de 6 mois, à partir de début mars 2027.</strong></p>
+        <p className="does">J’analyse des données, j’entraîne des modèles et je crée des agents IA qui automatisent des tâches.</p>
+        <p className="seek">Je cherche un stage PFE de 6 mois, à partir de début mars 2027.</p>
         <div className="actions">
           <a className="btn" href={CV} target="_blank" rel="noopener">CV en PDF</a>
           <a className="btn ghost" href={'mailto:' + EMAIL}>M’écrire</a>
         </div>
       </div>
+      <figure className="opening">
+        <Compare />
+        <figcaption>Calais, où j’étudie, vue par deux satellites le même jour. Au LISIC, j’ai travaillé à les fusionner. Faites glisser.</figcaption>
+      </figure>
+      <dl className="facts">
+        <div><dt>Diplômes</dt><dd>Double diplôme d’ingénieur, EILCO (Calais) et ENSA d’Oujda, 2027</dd></div>
+        <div><dt>Mobilité</dt><dd>Toute la France, permis B</dd></div>
+        <div><dt>Langues</dt><dd>Français courant, arabe, anglais professionnel (TOEIC 910/990)</dd></div>
+        <div><dt>Publication</dt><dd>Coauteur d’un <a href={DOI} target="_blank" rel="noopener">chapitre chez Springer</a> sur la détection des dégradations routières</dd></div>
+      </dl>
     </section>
   );
 }

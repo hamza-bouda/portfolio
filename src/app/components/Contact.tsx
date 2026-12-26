@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { asset, CV, EMAIL, GITHUB, LINKEDIN, PHONE } from '../data';
-import { useDark } from '../lib/hooks';
+import { CV, EMAIL, GITHUB, LINKEDIN, PHONE, reel } from '../data';
 import { Arrow, Check, Copy, Down } from './Icons';
 
 export function Contact() {
@@ -17,22 +16,25 @@ export function Contact() {
 
   return (
     <footer id="contact" className="contact">
-      <img src={asset(`maquette/${useDark() ? 'nuit' : 'jour'}/contact.webp`)} width={1430} height={1430} loading="lazy" alt="" />
+      <img src={reel('mer')} width={1800} height={900} loading="lazy" alt="" />
       <div className="sheet">
         <h2>Contact</h2>
-        <p className="what">Je cherche un stage PFE de 6 mois à partir de début mars 2027, en IA, data science, data engineering ou BI.</p>
+        <p>Je cherche un stage PFE de 6 mois à partir de début mars 2027, en IA, data science, data engineering ou BI.</p>
         <p className="mail"><a href={'mailto:' + EMAIL}>{EMAIL}</a></p>
         <div className="actions">
-          <button className="btn" onClick={copy}>{copied ? <Check /> : <Copy />}<span aria-live="polite">{copied ? 'Adresse copiée' : 'Copier l’adresse'}</span></button>
-          <a className="btn ghost" href={CV} download><Down /> Télécharger le CV</a>
+          <a className="btn" href={CV} download><Down /> Télécharger le CV</a>
+          <button className="btn ghost" onClick={copy}>{copied ? <Check /> : <Copy />}<span aria-live="polite">{copied ? 'Adresse copiée' : 'Copier l’adresse'}</span></button>
         </div>
         <ul className="reach">
-          <li><a className="link" href={'tel:' + PHONE.replaceAll(' ', '')}>{PHONE}</a></li>
-          <li><a className="link" href={LINKEDIN} target="_blank" rel="noopener">LinkedIn <Arrow /></a></li>
-          <li><a className="link" href={GITHUB} target="_blank" rel="noopener">GitHub <Arrow /></a></li>
+          <li><a href={'tel:' + PHONE.replaceAll(' ', '')}>{PHONE}</a></li>
+          <li><a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn <Arrow /></a></li>
+          <li><a href={GITHUB} target="_blank" rel="noopener">GitHub <Arrow /></a></li>
         </ul>
       </div>
-      <p className="credits">© {new Date().getFullYear()} Hamza Bouda. La maquette est une image de synthèse. Les logos appartiennent à leurs propriétaires. L’extrait de Calais contient des données Copernicus Sentinel-2 modifiées (2026).</p>
+      <div className="credits">
+        <p>© {new Date().getFullYear()} Hamza Bouda</p>
+        <p>Images : contient des données Copernicus Sentinel-2 et Sentinel-3 modifiées (2023, 2024). Route : <a href="https://www.flickr.com/photos/x1brett/8465007686" target="_blank" rel="noopener">« Gurt Pothole » de Brett Jordan</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, recadrée. Vêtements : <a href="https://github.com/alexeygrigorev/clothing-dataset" target="_blank" rel="noopener">Clothing dataset</a>, domaine public. Les captures viennent de mes applications.</p>
+      </div>
     </footer>
   );
 }

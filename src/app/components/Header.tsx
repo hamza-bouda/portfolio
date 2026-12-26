@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CV, nav } from '../data';
-import { useDark } from '../lib/hooks';
+import { useDark } from '../lib/theme';
 import { Moon, Sun } from './Icons';
 
 export function Header() {
